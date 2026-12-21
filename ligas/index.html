@@ -326,7 +326,7 @@ const BODY = {
     </div><div class="out"><div><b id="opos">–</b><span>posesiones estimadas</span></div><div><b id="ortg">–</b><span>rating ofensivo (puntos por 100 posesiones)</span></div></div>
     <p class="meta" style="margin:0">Fórmula rápida de Dean Oliver. Data4Basket usa una fórmula completa y da a Gimnasia 75.3 posesiones por partido (74.4 cada 40 minutos), así que su rating oficial es 102.3.</p></div>`) +
   sec('claves','Para llevarte','',
-    `<ol>${d.claves.map(c=>`<li>${c}</li>`).join('')}</ol><p>La semana siguiente: ${A('metrica-ratings','rating ofensivo, defensivo y neto')}.</p>`);
+    `<ol>${d.claves.map(c=>`<li>${c}</li>`).join('')}</ol><p>Más adelante en la serie: ${A('metrica-ratings','rating ofensivo, defensivo y neto')}.</p>`);
 },
 'metrica-ratings': d => {
   const t=d.teoria, f=t.formula;
@@ -366,12 +366,22 @@ const BODY = {
     `<p>He ordenado a los 34 equipos por ritmo, las posesiones que juegan por partido. Si correr diera victorias, los de arriba ganarían más. No pasa: las dos mitades ganan prácticamente lo mismo. El líder, Salta Basket, es 28º en ritmo.</p>`) +
   sec('ganar','Lo que sí va con ganar','Relación con el % de victorias',
     bars([['Rating neto',0.84,'+0.84','var(--good)'],['Defender bien (rating def.)',0.60,'+0.60'],['Rating ofensivo',0.54,'+0.54'],['Ritmo',0.01,'−0.01','#6B7280']],{max:1}) +
-    `<p class="quote">Correr no gana partidos. Ser eficiente, sí.</p><p>Defender bien cada posesión pesa incluso algo más que anotar. Por qué medir por 100 posesiones: ${A('metrica-posesiones','métrica #1')} y ${A('metrica-ratings','métrica #2')}.</p>`) +
+    `<p class="quote">Correr no gana partidos. Ser eficiente, sí.</p><p>Defender bien cada posesión pesa incluso algo más que anotar. Por qué medir por 100 posesiones: ${A('metrica-posesiones','métrica #1')} y ${A('metrica-ratings','métrica #6')}.</p>`) +
   sec('tabla','La tabla completa','Pulsa una columna para ordenar. Gimnasia LP, resaltado',
     `<div class="scroll"><table class="sort" id="lt"><thead><tr>${['Equipo','% V','Ritmo','Rating of.','Rating def.','Neto'].map((h,i)=>`<th><button type="button" data-k="${i}">${h}</button></th>`).join('')}</tr></thead><tbody></tbody></table></div><p class="meta">Ritmo en posesiones por partido. Media de la liga: 77.3.</p>`);
+},
+'serie-a-rebote': d => {
+  return sec('hallazgo','El hallazgo','16 equipos de la Serie A italiana 2026/27, tras 12 jornadas',
+    big([['64.6%','victorias de los 8 que más rebote ofensivo cogen'],['35.4%','victorias de los 8 que menos'],['+0.70','relación entre rebote ofensivo y victorias']]) +
+    `<p>He ordenado a los 16 equipos por % de rebote ofensivo: de cada 100 rebotes que pueden coger en su propio aro, cuántos se quedan. La media de la liga es 32.3%. Los de arriba ganan casi el doble que los de abajo.</p><p>La Virtus Bologna, líder con 11 victorias en 12 partidos, es 2ª (36.7%). Cantù, último con una sola victoria, es también último en rebote ofensivo (26.6%).</p>`) +
+  sec('ganar','Lo que va con ganar','Relación con el % de victorias',
+    bars([['Rating neto',0.87,'+0.87','var(--good)'],['Rebote ofensivo',0.70,'+0.70','var(--good)'],['Rating ofensivo',0.69,'+0.69'],['Defender bien (rating def.)',0.61,'+0.61'],['Rebote defensivo',0.27,'−0.27','#6B7280']],{max:1}) +
+    `<p class="quote">En Italia, la segunda oportunidad pesa casi tanto como anotar bien por posesión.</p><p>Curiosamente, el rebote defensivo no va con ganar (−0.27): Udine, Scafati y Cantù están entre los que más rebote defensivo cogen y suman pocas victorias. Lo que marca la diferencia es atacar el aro rival.</p><p>Las excepciones también cuentan: Tezenis Verona es 1º en rebote ofensivo (37.8%) y va al 50%, porque recibe 116 puntos cada 100 posesiones. Y la Reyer Venezia gana el 58% siendo 14ª.</p>`) +
+  sec('tabla','La tabla completa','Pulsa una columna para ordenar',
+    `<div class="scroll"><table class="sort" id="lt"><thead><tr>${['Equipo','% V','Reb. of. %','Rating of.','Rating def.','Neto'].map((h,i)=>`<th><button type="button" data-k="${i}">${h}</button></th>`).join('')}</tr></thead><tbody></tbody></table></div><p class="meta">% de rebote ofensivo: rebotes ofensivos cogidos sobre los posibles. Media de la liga: 32.3%. Datos de Data4Basket.</p>`);
 }
 };
-const GLOS = {'gimnasia-lp':['rtg','net','ts','reb','onoff','ritmo'],'baskonia-paris':['ff','efg','ts','rtg','contrib'],'halcones-toros':['pos','rtg'],'metrica-posesiones':['pos','ritmo','rtg','net'],'metrica-ratings':['rtg','net','r','ritmo'],'joya-faye':['perc','ts','reb','uso','onoff'],'liga-ritmo':['ritmo','rtg','net','r']};
+const GLOS = {'gimnasia-lp':['rtg','net','ts','reb','onoff','ritmo'],'baskonia-paris':['ff','efg','ts','rtg','contrib'],'halcones-toros':['pos','rtg'],'metrica-posesiones':['pos','ritmo','rtg','net'],'metrica-ratings':['rtg','net','r','ritmo'],'joya-faye':['perc','ts','reb','uso','onoff'],'liga-ritmo':['ritmo','rtg','net','r'],'serie-a-rebote':['reb','rtg','net','r']};
 
 /* utilidades */
 const today = (()=>{const n=new Date();return n.getFullYear()*10000+(n.getMonth()+1)*100+n.getDate()})();
@@ -465,7 +475,7 @@ function article(p){
   ${nlBox()}<section class="band" id="glosario"><div class="wrap"><h2 style="margin-bottom:18px">Glosario</h2><div class="gl">${(GLOS[p.slug]||[]).map(k=>`<div><b>${G[k][0]}</b>${G[k][1]}</div>`).join('')}</div></div></section>
   <section class="band" style="padding-top:0"><div class="wrap pn">${older?`<a href="${L(older.slug)}"><span>← Anterior</span>${older.titulo}</a>`:''}${newer?`<a href="${L(newer.slug)}"><span>Siguiente →</span>${newer.titulo}</a>`:''}</div></section></div>`;
   if(p.slug==='metrica-posesiones') calc();
-  if(p.slug==='liga-ritmo') ligaTable(D.datos['liga-ritmo']);
+  if(p.sec==='liga' && D.datos[p.slug] && D.datos[p.slug].equipos) ligaTable(D.datos[p.slug]);
 }
 
 function calc(){
