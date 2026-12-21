@@ -163,15 +163,18 @@ header.top .secnav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;ma
 .ahead.pl .wrap>*:not(.ficha){grid-column:1}
 .ficha{grid-column:2;grid-row:1 / span 6;background:var(--card);border-radius:16px;padding:18px;display:grid;gap:12px}
 .stage{height:300px;perspective:900px;display:grid;place-items:center;position:relative;background:radial-gradient(circle at 50% 85%,color-mix(in srgb,var(--ac) 22%,transparent),transparent 60%)}
-.spin{width:150px;height:290px;position:relative;transform-style:preserve-3d;animation:spin 7s linear infinite}
-.spin svg{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden}
-.spin svg.back{transform:rotateY(180deg)}
-@keyframes spin{to{transform:rotateY(360deg)}}
+.dribble{width:170px;height:300px;overflow:visible}
+.dribble .ball{animation:bote .42s cubic-bezier(.45,0,.9,.6) infinite alternate}
+.dribble .arm{transform-origin:140px 96px;animation:brazo .42s cubic-bezier(.45,0,.9,.6) infinite alternate}
+.dribble .shadow{transform-origin:174px 374px;animation:sombra .42s cubic-bezier(.45,0,.9,.6) infinite alternate}
+@keyframes bote{from{transform:translateY(0)}to{transform:translateY(156px)}}
+@keyframes brazo{from{transform:rotate(-3deg)}to{transform:rotate(5deg)}}
+@keyframes sombra{from{transform:scale(.4);opacity:.15}to{transform:scale(1.1);opacity:.5}}
 .ficha h3{font-size:22px}
 .ficha dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0;font-size:15px}
 .ficha dt{color:var(--mut)}.ficha dd{margin:0;font-weight:600;text-align:right}
 @media(max-width:820px){.ahead.pl .wrap{grid-template-columns:minmax(0,1fr)}.ficha{grid-column:1;grid-row:auto;order:1}}
-@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+@media(prefers-reduced-motion:reduce){.dribble *{animation:none!important}}
 #lb{position:fixed;inset:0;background:rgba(5,7,10,.92);display:none;align-items:center;justify-content:center;padding:16px;z-index:10;cursor:zoom-out}
 #lb.on{display:flex}
 #lb img{max-height:100%;border-radius:8px}
@@ -499,20 +502,24 @@ function section(s){
   app.innerHTML = `<div style="--ac:${SEC[s].c}"><section class="band shead"><div class="wrap"><a class="back" href="${L()}">← Portada</a><h1>${SEC[s].n}</h1><p>${SDESC[s]}</p><p class="meta">${list.length===1?'1 entrada':list.length+' entradas'}</p></div></section>
   <section class="band"><div class="wrap"><div class="grid">${cards(list) || '<p class="empty">Pronto llegará la primera entrada de esta serie.</p>'}</div></div></section></div>` + nlBox();
 }
-const svgPlayer = (k,back) => {const sk='#4B5260',b=k.base,t=k.trim;return `<svg class="${back?'back':'front'}" viewBox="0 0 200 390" aria-hidden="true">
+const svgPlayer = k => {const sk='#4B5260',b=k.base,t=k.trim,a1=k.a1||t,a2=k.a2||a1;return `<svg class="dribble" viewBox="0 0 220 390" aria-hidden="true">
+<ellipse class="shadow" cx="174" cy="374" rx="16" ry="4" fill="#000" opacity=".45"/>
+<ellipse cx="100" cy="374" rx="52" ry="6" fill="#000" opacity=".35"/>
 <circle cx="100" cy="42" r="24" fill="${sk}"/><rect x="90" y="60" width="20" height="18" fill="${sk}"/>
-<path d="M58 98 L40 190" stroke="${sk}" stroke-width="18" stroke-linecap="round" fill="none"/>
-<path d="M142 98 L166 150 L154 186" stroke="${sk}" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M58 98 L44 150 L52 196" stroke="${sk}" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
 <path d="M60 80 Q100 70 140 80 L144 98 Q131 106 130 124 L133 206 L67 206 L70 124 Q69 106 56 98 Z" fill="${b}" stroke="${t}" stroke-width="4"/>
-${back?`<text x="100" y="118" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="15" fill="${t}">${k.apellido||''}</text>`:''}
-<text x="100" y="${back?168:162}" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="${back?46:40}" fill="${t}">${k.dorsal||''}</text>
+<path d="M84 76 Q100 92 116 76" stroke="${a1}" stroke-width="5" fill="none"/>
+<path d="M71 128 L68 204 M129 128 L132 204" stroke="${a1}" stroke-width="5"/><path d="M76 128 L73 204 M124 128 L127 204" stroke="${a2}" stroke-width="3"/>
+<text x="100" y="168" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="42" fill="${t}">${k.dorsal||''}</text>
+<g class="arm"><path d="M140 96 L164 140 L172 178" stroke="${sk}" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" fill="none"/><ellipse cx="173" cy="182" rx="10" ry="7" fill="${sk}"/></g>
 <path d="M64 204 L136 204 L142 270 L106 270 L100 244 L94 270 L58 270 Z" fill="${b}" stroke="${t}" stroke-width="4"/>
+<path d="M62 210 L58 266 M138 210 L142 266" stroke="${a1}" stroke-width="5"/>
 <path d="M80 270 L78 350 M120 270 L123 350" stroke="${sk}" stroke-width="20" stroke-linecap="round"/>
 <path d="M78 342 L78 352 M123 342 L123 352" stroke="${t}" stroke-width="22"/>
-<ellipse cx="72" cy="362" rx="20" ry="9" fill="${t}"/><ellipse cx="129" cy="362" rx="20" ry="9" fill="${t}"/>
-${back?'':`<circle cx="158" cy="196" r="22" fill="#F2A93B"/><path d="M136 196 H180 M158 174 V218 M144 180 C152 188 152 204 144 212 M172 180 C164 188 164 204 172 212" stroke="#1A1208" stroke-width="2.5" fill="none"/>`}
+<ellipse cx="72" cy="364" rx="20" ry="9" fill="${t}"/><ellipse cx="129" cy="364" rx="20" ry="9" fill="${t}"/>
+<g class="ball"><circle cx="174" cy="203" r="15" fill="#F2A93B"/><path d="M159 203 H189 M174 188 V218 M163 193 C169 198 169 208 163 213 M185 193 C179 198 179 208 185 213" stroke="#1A1208" stroke-width="2" fill="none"/></g>
 </svg>`};
-const fichaHTML = f => f ? `<aside class="ficha" aria-label="Ficha del jugador"><div class="stage"><div class="spin">${svgPlayer(f.kit,0)}${svgPlayer(f.kit,1)}</div></div><h3>${f.nombre}</h3><dl>${f.datos.map(d=>`<dt>${d[0]}</dt><dd>${d[1]}</dd>`).join('')}</dl></aside>` : '';
+const fichaHTML = f => f ? `<aside class="ficha" aria-label="Ficha del jugador"><div class="stage">${svgPlayer(f.kit)}</div><h3>${f.nombre}</h3><dl>${f.datos.filter(d=>d[1] && !/sin dato/i.test(d[1])).map(d=>`<dt>${d[0]}</dt><dd>${d[1]}</dd>`).join('')}</dl></aside>` : '';
 let filtro = 'todo';
 
 function home(){
