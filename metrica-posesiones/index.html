@@ -19,7 +19,7 @@ img,video{max-width:100%;display:block}
 .wrap{max-width:1240px;margin:0 auto}
 header.top{background:var(--band);border-bottom:1px solid var(--grid)}
 .logo{display:block;background:#F2A93B;padding:clamp(6px,1.5vw,16px) 16px}.logo img{width:100%;max-width:520px;height:auto;margin:0 auto}
-.bar{padding-block:10px}
+.navbar{padding-block:10px}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:700;font-size:17px}
 .ball{width:34px;height:34px;flex:none}
@@ -137,7 +137,9 @@ tr.hl td{background:color-mix(in srgb,var(--ac) 16%,transparent);font-weight:700
 .draft{background:#3D1A25;color:var(--bad);border-radius:6px;padding:2px 8px;font-size:13px;font-weight:700}
 
 .nl{background:var(--card2);border-block:1px solid var(--grid)}.nl .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}.nl p{color:#D5D9E0;margin-top:10px}.nl iframe{width:100%;height:320px;border:0;border-radius:12px;background:#fff;margin-bottom:10px}@media(max-width:820px){.nl .wrap{grid-template-columns:minmax(0,1fr)}}
-header.top .secnav{display:flex;flex-wrap:nowrap;gap:8px;padding-bottom:2px;overflow-x:auto;flex:1}
+header.top .secnav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:1240px;margin:0 auto}
+@media(max-width:600px){header.top .secnav a{min-height:36px;padding:0 11px;font-size:14px}}
+.secnav a.sx{background:var(--ink);color:#0E1116}
 .secnav a{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:20px;background:var(--card);text-decoration:none;font-weight:600;font-size:15px;border:1px solid transparent}
 .secnav a i{width:10px;height:10px;border-radius:50%;background:var(--c)}
 .secnav a:hover,.secnav a[aria-current=page]{border-color:var(--c);background:var(--card2)}
@@ -169,7 +171,7 @@ header.top .secnav{display:flex;flex-wrap:nowrap;gap:8px;padding-bottom:2px;over
 <body>
 <header class="top">
   <a class="logo" href="./" id="homelink"><img id="logoimg" src="img/cabecera.png" alt="El rincón del Moneyball" width="1800" height="430"></a>
-  <div class="band bar"><div class="wrap"><nav class="secnav" id="secnav" aria-label="Secciones del blog"></nav><a class="xlink" href="https://x.com/DiegoDeLaPinta">Seguir en X</a></div></div>
+  <div class="band navbar"><nav class="secnav" id="secnav" aria-label="Secciones del blog"></nav></div>
 </header>
 <main id="app"><p class="band">Cargando…</p></main>
 <footer class="band"><div class="wrap">El rincón del Moneyball · Cada análisis que publico en X, ampliado con más datos y contexto. Datos de Data4Basket salvo que se indique otra fuente. Por @DiegoDeLaPinta.</div></footer>
@@ -382,7 +384,7 @@ const app = document.getElementById('app');
 const SDESC = {metrica:'Cada lunes, una métrica explicada paso a paso con un caso real.',joya:'Cada martes, un jugador que merece más atención de la que recibe. Aquí están todos los que vamos descubriendo.',liga:'Cada miércoles, una métrica para todos los equipos de una liga, en imagen y en vídeo.',partido:'Cada jueves, un partido analizado con datos: cómo se decidió y quién lo decidió.',jugador:'Cada viernes, la previa de un jugador antes de su partido.',equipo:'Cada sábado, la previa de un equipo: dónde está en su liga y qué necesita para ganar.',dentro:'Los domingos, análisis desde dentro del vestuario: qué vimos y qué cambiamos.'};
 const NAV = ['metrica','joya','liga','partido','jugador','equipo','dentro'];
 const SL = s => WEB ? BASE+'seccion/'+s+'/' : '#seccion-'+s;
-function nav(cur){document.getElementById('logoimg').src=IMG+'cabecera.png';document.getElementById('secnav').innerHTML = NAV.map(s=>`<a href="${SL(s)}" style="--c:${SEC[s].c}"${cur===s?' aria-current="page"':''}><i></i>${SEC[s].n}</a>`).join('')}
+function nav(cur){document.getElementById('logoimg').src=IMG+'cabecera.png';document.getElementById('secnav').innerHTML = NAV.map(s=>`<a href="${SL(s)}" style="--c:${SEC[s].c}"${cur===s?' aria-current="page"':''}><i></i>${SEC[s].n}</a>`).join('')+'<a class="sx" href="https://x.com/DiegoDeLaPinta" style="--c:#F3F4F6">Seguir en X</a>'}
 const cards = list => list.map(p=>`<a class="card" href="${L(p.slug)}" style="--ac:${SEC[p.sec].c}"><img src="${IMG}${p.slug}-1.png" alt="" loading="lazy"><div><span>${chip(p)}</span><span class="meta">${fechaC(p.fecha)} · ${p.liga}</span><h3>${p.titulo}</h3><p>${p.corto}</p></div></a>`).join('');
 function section(s){
   const list = posts().filter(p=>p.sec===s);
