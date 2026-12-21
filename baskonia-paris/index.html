@@ -66,6 +66,8 @@ footer{border-top:1px solid var(--grid);color:var(--mut);font-size:14px}
 .ahead .wrap{display:grid;gap:14px}
 .ahead p{font-size:18px;color:#D5D9E0;margin:0}
 .toc{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.flag{display:inline-block;width:20px;height:15px;object-fit:cover;border-radius:2px;vertical-align:-2px;margin-right:6px;box-shadow:0 0 0 1px rgba(255,255,255,.15)}
+h2 .flag{width:28px;height:21px;vertical-align:-1px;margin-right:10px}
 .toc a{flex:none;min-height:40px;display:inline-flex;align-items:center;padding:0 12px;border-radius:8px;background:var(--card2);text-decoration:none;font-size:14px;font-weight:600}
 .tweets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
 .tw{background:var(--card);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
@@ -176,7 +178,7 @@ header.top .secnav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;ma
   <div class="band navbar"><nav class="secnav" id="secnav" aria-label="Secciones del blog"><a href="../seccion/metrica/" style="--c:#A78BFA"><i></i>La métrica del lunes</a><a href="../seccion/joya/" style="--c:#F2A93B"><i></i>Joya escondida</a><a href="../seccion/liga/" style="--c:#A3E635"><i></i>Toda la liga</a><a href="../seccion/partido/" style="--c:#5B9CF5" aria-current="page"><i></i>Partido</a><a href="../seccion/jugador/" style="--c:#F2A93B"><i></i>Previa de jugador</a><a href="../seccion/equipo/" style="--c:#2BB3A3"><i></i>Previa de equipo</a><a href="../seccion/dentro/" style="--c:#FB923C"><i></i>Desde dentro</a><a href="../ligas/" style="--c:#F3F4F6">Ligas</a><a href="../quien-soy/" style="--c:#F3F4F6">Quién soy</a><a class="sx" href="https://x.com/DiegoDeLaPinta" style="--c:#F3F4F6">Seguir en X</a></nav></div>
 </header>
 <main id="app"><div style="--ac:#5B9CF5">
-  <section class="band ahead"><div class="wrap"><a class="back" href="../">← Todas las entradas</a><div><span class="chip" style="background:#5B9CF5">Partido</span> <span class="meta">sábado, 19 de diciembre de 2026 · EuroLeague</span></div><h1>Baskonia 100-83 Paris: un partido ganado desde el tiro</h1><p>Jornada 18 de la EuroLeague. Baskonia rompió el partido en el primer cuarto y nunca volvió a ir por debajo: 13/23 en triples, 46 puntos en la pintura y un banquillo que sumó 68.</p>
+  <section class="band ahead"><div class="wrap"><a class="back" href="../">← Todas las entradas</a><div><span class="chip" style="background:#5B9CF5">Partido</span> <span class="meta">sábado, 19 de diciembre de 2026 · <img class="flag" src="https://flagcdn.com/w40/eu.png" alt="" width="20" height="15" loading="lazy">EuroLeague</span></div><h1>Baskonia 100-83 Paris: un partido ganado desde el tiro</h1><p>Jornada 18 de la EuroLeague. Baskonia rompió el partido en el primer cuarto y nunca volvió a ir por debajo: 13/23 en triples, 46 puntos en la pintura y un banquillo que sumó 68.</p>
   <nav class="toc" aria-label="Secciones"><a href="#x" data-go="x">El hilo en X</a><a href="#marcador" data-go="marcador">El marcador cuarto a cuarto</a><a href="#factores" data-go="factores">Los Four Factors</a><a href="#comparativa" data-go="comparativa">La comparativa completa</a><a href="#rachas" data-go="rachas">Las rachas</a><a href="#tiro" data-go="tiro">Dónde y cómo tiraron</a><a href="#jugadores" data-go="jugadores">La contribución de cada jugador</a><a href="#nombres" data-go="nombres">Nombres propios</a><a href="#glosario" data-go="glosario">Glosario</a></nav></div></section>
   <section class="band" id="x"><div class="wrap"><h2 style="margin-bottom:18px">El hilo en X</h2><div class="tweets"><article class="tw"><button type="button" data-zoom="../img/baskonia-paris-1.png" aria-label="Ampliar imagen 1"><img src="../img/baskonia-paris-1.png" alt="Informe del Kosner Baskonia 100-83 Paris Basketball de la EuroLeague. Parciales 31-20, 32-24, 24-25 y 13-14. Four Factors: Baskonia gana en tiro (+11.3 puntos, 68% eFG frente a 56.8%) y rebote ofensivo; Paris en pérdidas y tiros libres. Rachas 16-8, 10-5 y 11-3 de Baskonia. Comparativa de rating ofensivo 125.0 frente a 106.4, triples 13/23 frente a 13/34 y 46 puntos en la pintura frente a 32." loading="lazy"></button><div class="t"><span class="n">Tuit principal · imagen 1 de 2</span>🏀📊 <span class="m">@Baskonia</span> arrolló a <span class="m">@ParisBasketball</span> (100-83) desde el tiro
 
@@ -403,6 +405,10 @@ function all(){return _all()}
 const _all = () => {if(location.hash==='#borradores'){drafts=true;try{sessionStorage.setItem('borradores','1')}catch(e){}}return drafts};
 const posts = () => D.posts.filter(p=>WEB||all()||num(p.fecha)<=today).sort((a,b)=>b.fecha.localeCompare(a.fecha));
 const isDraft = p => !WEB && num(p.fecha)>today;
+const FLAGS=[[/argentin/i,'ar'],[/m[eé]xic|cibacopa|lnbp/i,'mx'],[/francia|betclic|pro a|elite 2/i,'fr'],[/euroleague|euroliga|eurocup|bcl|champions|fiba europe|europe cup/i,'eu'],[/acb|endesa|feb|espa[ñn]a|liga u22|lf2|lf challenge/i,'es'],[/uruguay/i,'uy'],[/nbb|brasil/i,'br'],[/serie a|ital/i,'it'],[/bsl|turqu/i,'tr'],[/greek|grecia|gbl/i,'gr'],[/bbl|alemania/i,'de'],[/vtb|rusia/i,'ru'],[/orlen|polonia/i,'pl'],[/lkl|lituania/i,'lt'],[/aba/i,'rs'],[/ecuador|b[aá]squetpro/i,'ec'],[/nbl|australia/i,'au'],[/b\.league|jap/i,'jp'],[/nba|ncaa|usa|eeuu/i,'us']];
+const flagCode = l => (FLAGS.find(([re])=>re.test(l))||[])[1];
+const flag = l => {const c=flagCode(l);return c?`<img class="flag" src="https://flagcdn.com/w40/${c}.png" alt="" width="20" height="15" loading="lazy">`:''};
+const ligaN = l => l.replace(/\s*\([^)]*\)/,'');
 const chip = p => `<span class="chip" style="background:${SEC[p.sec].c}">${SEC[p.sec].n}</span>${isDraft(p)?' <span class="draft">Programada</span>':''}`;
 const app = document.getElementById('app');
 const SDESC = {metrica:'Cada lunes, una métrica explicada paso a paso con un caso real.',joya:'Cada martes, un jugador que merece más atención de la que recibe. Aquí están todos los que vamos descubriendo.',liga:'Cada miércoles, una métrica para todos los equipos de una liga, en imagen y en vídeo.',partido:'Cada jueves, un partido analizado con datos: cómo se decidió y quién lo decidió.',jugador:'Cada viernes, la previa de un jugador antes de su partido.',equipo:'Cada sábado, la previa de un equipo: dónde está en su liga y qué necesita para ganar.',dentro:'Los domingos, análisis desde dentro del vestuario: qué vimos y qué cambiamos.',preguntas:'El último viernes de cada mes respondo con datos a vuestras preguntas.'};
@@ -416,8 +422,8 @@ function ligas(){
   ps.forEach(p=>{(g[p.liga]=g[p.liga]||[]).push(p)});
   const ks = Object.keys(g).sort((a,b)=>g[b].length-g[a].length||a.localeCompare(b));
   app.innerHTML = `<div style="--ac:#F2A93B"><section class="band shead"><div class="wrap"><a class="back" href="${L()}">← Portada</a><h1>Ligas</h1><p>Todos los análisis ordenados por liga y competición. Vamos a recorrer más de 30.</p>
-  <nav class="toc" aria-label="Ligas">${ks.map(k=>`<a href="#${slugify(k)}" data-go="${slugify(k)}">${k} · ${g[k].length}</a>`).join('')}</nav></div></section>
-  ${ks.map(k=>`<section class="band" id="${slugify(k)}"><div class="wrap"><h2 style="margin-bottom:18px">${k}</h2><div class="grid">${cards(g[k])}</div></div></section>`).join('')}</div>` + nlBox();
+  <nav class="toc" aria-label="Ligas">${ks.map(k=>`<a href="#${slugify(k)}" data-go="${slugify(k)}">${flag(k)}${ligaN(k)} · ${g[k].length}</a>`).join('')}</nav></div></section>
+  ${ks.map(k=>`<section class="band" id="${slugify(k)}"><div class="wrap"><h2 style="margin-bottom:18px">${flag(k)}${ligaN(k)}</h2><div class="grid">${cards(g[k])}</div></div></section>`).join('')}</div>` + nlBox();
 }
 function quien(){
   app.innerHTML = `<div style="--ac:#F2A93B"><section class="band shead"><div class="wrap about"><img src="${IMG}quien-soy.png" alt="Diego de la Pinta con el polo de Cantbasket 04" width="220" height="220"><div><a class="back" href="${L()}">← Portada</a><h1>Quién soy</h1><p>Soy Diego de la Pinta, palentino, entrenador y analista de datos de baloncesto. Trabajo a la vez para equipos de España, México y Argentina, y este es mi rincón para contarlo con números.</p></div></div></section>
@@ -429,7 +435,7 @@ function quien(){
   </div></section></div>` + nlBox();
 }
 
-const cards = list => list.map(p=>`<a class="card" href="${L(p.slug)}" style="--ac:${SEC[p.sec].c}"><img src="${IMG}${p.slug}-1.png" alt="" loading="lazy"><div><span>${chip(p)}</span><span class="meta">${fechaC(p.fecha)} · ${p.liga}</span><h3>${p.titulo}</h3><p>${p.corto}</p></div></a>`).join('');
+const cards = list => list.map(p=>`<a class="card" href="${L(p.slug)}" style="--ac:${SEC[p.sec].c}"><img src="${IMG}${p.slug}-1.png" alt="" loading="lazy"><div><span>${chip(p)}</span><span class="meta">${fechaC(p.fecha)} · ${flag(p.liga)}${ligaN(p.liga)}</span><h3>${p.titulo}</h3><p>${p.corto}</p></div></a>`).join('');
 function section(s){
   const list = posts().filter(p=>p.sec===s);
   app.innerHTML = `<div style="--ac:${SEC[s].c}"><section class="band shead"><div class="wrap"><a class="back" href="${L()}">← Portada</a><h1>${SEC[s].n}</h1><p>${SDESC[s]}</p><p class="meta">${list.length===1?'1 entrada':list.length+' entradas'}</p></div></section>
@@ -472,7 +478,7 @@ function article(p){
   const body = BODY[p.slug] ? BODY[p.slug](D.datos[p.slug]) : '';
   const ids = [...body.matchAll(/<section class="sec" id="([^"]+)"><div><h2>([^<]+)/g)].map(m=>[m[1],m[2]]);
   app.innerHTML = `<div style="--ac:${c}">
-  <section class="band ahead${p.ficha?' pl':''}"><div class="wrap">${fichaHTML(p.ficha)}<a class="back" href="${L()}">← Todas las entradas</a><div>${chip(p)} <span class="meta">${fecha(p.fecha)} · ${p.liga}</span></div><h1>${p.titulo}</h1><p>${p.resumen}</p>
+  <section class="band ahead${p.ficha?' pl':''}"><div class="wrap">${fichaHTML(p.ficha)}<a class="back" href="${L()}">← Todas las entradas</a><div>${chip(p)} <span class="meta">${fecha(p.fecha)} · ${flag(p.liga)}${ligaN(p.liga)}</span></div><h1>${p.titulo}</h1><p>${p.resumen}</p>
   <nav class="toc" aria-label="Secciones"><a href="#x" data-go="x">El hilo en X</a>${ids.map(x=>`<a href="#${x[0]}" data-go="${x[0]}">${x[1]}</a>`).join('')}<a href="#glosario" data-go="glosario">Glosario</a></nav></div></section>
   <section class="band" id="x"><div class="wrap"><h2 style="margin-bottom:18px">El hilo en X</h2><div class="tweets">${p.tuits.map((t,k)=>`<article class="tw">${p.videos&&p.videos[k]?`<video src="${IMG}${p.videos[k]}" poster="${IMG}${p.slug}-${k+1}.png" controls muted playsinline loop preload="metadata" aria-label="${p.alt[k]}"></video>`:`<button type="button" data-zoom="${IMG}${p.slug}-${k+1}.png" aria-label="Ampliar imagen ${k+1}"><img src="${IMG}${p.slug}-${k+1}.png" alt="${p.alt[k]}" loading="lazy"></button>`}<div class="t"><span class="n">${(k?'Respuesta · ':'Tuit principal · ')+(p.videos&&p.videos[k]?'vídeo ':'imagen ')+(k+1)+' de 2'}</span>${mention(t)}</div><details><summary>Texto alternativo de la imagen</summary>${p.alt[k]}</details></article>`).join('')}</div>
   ${p.url?`<p style="margin-top:16px"><a class="xlink" href="${p.url}">Ver el hilo en X</a></p>`:''}</div></section>
