@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joya escondida · El rincón del Moneyball</title><link rel="icon" href="../../favicon.png"><link rel="apple-touch-icon" href="../../favicon.png"><meta name="description" content="Todas las entradas de Joya escondida en El rincón del Moneyball."><meta property="og:title" content="Joya escondida · El rincón del Moneyball"><meta property="og:description" content="Todas las entradas de Joya escondida en El rincón del Moneyball."><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@DiegoDeLaPinta"><link rel="alternate" type="application/rss+xml" title="El rincón del Moneyball" href="https://diegodelapinta-cpu.github.io/el-rincon-del-moneyball/feed.xml"><meta property="og:image" content="https://diegodelapinta-cpu.github.io/el-rincon-del-moneyball/img/metrica-posesiones-1.png"><meta property="og:url" content="https://diegodelapinta-cpu.github.io/el-rincon-del-moneyball/seccion/joya/"><link rel="canonical" href="https://diegodelapinta-cpu.github.io/el-rincon-del-moneyball/seccion/joya/">
+<meta name="claude:search" content="Blog de análisis de baloncesto con datos que recoge cada hilo publicado en X con sus dos imágenes, el texto original y una versión ampliada con tablas, gráficos de barras y glosario. Fondo oscuro, un color por sección: métrica del lunes, joya escondida, toda la liga, partido, equipo y desde dentro. Parecido a un archivo o hemeroteca de scouting.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0E1116;--band:#151A22;--card:#171B22;--card2:#1E242D;--ink:#F3F4F6;--mut:#9AA3AF;--grid:#2A303A;--good:#4ADE9A;--bad:#FF7A98;--ac:#5B9CF5}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+a{color:inherit}
+img,video{max-width:100%;display:block}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.top{background:var(--band);border-bottom:1px solid var(--grid);padding-block:14px}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:700;font-size:17px}
+.ball{width:34px;height:34px;flex:none}
+.brand small{display:block;color:var(--mut);font-weight:500;font-size:13px}
+.xlink{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--card2);text-decoration:none;font-weight:600;font-size:15px}
+.xlink:hover,.xlink:focus-visible{background:var(--grid)}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.chip{display:inline-block;font-size:13px;font-weight:700;color:#0E1116;background:var(--ac);border-radius:6px;padding:2px 9px;line-height:1.5}
+.meta{color:var(--mut);font-size:14px}
+h1,h2,h3{line-height:1.08;margin:0}
+h1{font-size:clamp(32px,4.6vw,52px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(24px,2.8vw,32px);font-weight:700;letter-spacing:-.01em}
+h3{font-size:19px;font-weight:700}
+p{margin:0 0 14px;max-width:68ch}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:center}
+.hero .pic{border-radius:14px;overflow:hidden;background:var(--card);cursor:zoom-in;border:0;padding:0}
+.hero .txt{display:grid;gap:16px;align-content:center}
+.hero .txt p{font-size:17px;color:#D5D9E0;margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:10px;background:var(--ac);color:#0E1116;font-weight:700;text-decoration:none;border:0;font-size:16px;cursor:pointer;justify-self:start}
+.next{background:var(--card);border-radius:12px;padding:14px 16px;font-size:15px;color:var(--mut)}
+.next b{color:var(--ink)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+.filters button{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--grid);background:transparent;color:var(--ink);font:600 15px Inter,system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.filters button i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.filters button[aria-pressed=true]{background:var(--ink);color:#0E1116;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
+.card{background:var(--card);border-radius:14px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:transform .15s}
+.card:hover{transform:translateY(-3px)}
+.card img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.card div{padding:14px 16px 18px;display:grid;gap:8px}
+.card h3{font-size:18px}
+.card p{color:var(--mut);font-size:15px;margin:0}
+.empty{color:var(--mut)}
+.series{background:var(--band)}
+.week{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin-top:20px}
+.week div{background:var(--card);border-radius:12px;padding:14px;border-top:4px solid var(--c)}
+.week b{display:block;font-size:13px;color:var(--mut);font-weight:600}
+.week span{font-weight:700}
+footer{border-top:1px solid var(--grid);color:var(--mut);font-size:14px}
+/* artículo */
+.back{display:inline-flex;align-items:center;min-height:44px;color:var(--mut);text-decoration:none;font-weight:600}
+.back:hover{color:var(--ink)}
+.ahead{background:var(--band);border-bottom:4px solid var(--ac)}
+.ahead .wrap{display:grid;gap:14px}
+.ahead p{font-size:18px;color:#D5D9E0;margin:0}
+.toc{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.toc a{flex:none;min-height:40px;display:inline-flex;align-items:center;padding:0 12px;border-radius:8px;background:var(--card2);text-decoration:none;font-size:14px;font-weight:600}
+.tweets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
+.tw{background:var(--card);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.tw button{border:0;padding:0;background:none;cursor:zoom-in}
+.tw .t{padding:16px 18px 20px;white-space:pre-line;font-size:15.5px}
+.tw .t .n{display:block;color:var(--mut);font-size:13px;font-weight:600;margin-bottom:8px;white-space:normal}
+.tw .m{color:var(--ac)}
+.tw details{padding:0 18px 16px;color:var(--mut);font-size:14px}
+.tw summary{cursor:pointer;min-height:36px;display:flex;align-items:center}
+.sec{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(16px,3vw,48px);padding-block:30px;border-top:1px solid var(--grid)}
+.sec:first-child{border-top:0}
+.sec>div>p:last-child{margin-bottom:0}
+.sec h2{font-size:24px}
+.sec .lead{color:var(--mut);font-size:15px;margin-top:8px}
+.big{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+.big div{background:var(--card);border-radius:12px;padding:12px 16px;flex:1 1 140px}
+.big b{display:block;font-size:30px;font-weight:800;line-height:1.1}
+.big span{font-size:13px;color:var(--mut)}
+.bars{display:grid;gap:8px;margin:6px 0 16px}
+.bar{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) auto;gap:12px;align-items:center;font-size:15px}
+.bar .tr{height:14px;background:var(--card2);border-radius:7px;overflow:hidden}
+.bar .fi{height:100%;background:var(--ac);border-radius:7px}
+.bar .v{font-weight:700;font-variant-numeric:tabular-nums;min-width:56px;text-align:right}
+.bar small{color:var(--mut);font-weight:500}
+.div{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) minmax(0,1fr) 52px;gap:0 10px;align-items:center;font-size:15px;margin-bottom:6px}
+.div .l{height:14px;display:flex;justify-content:flex-end}
+.div .r{height:14px}
+.div .l i,.div .r i{display:block;height:100%;border-radius:4px}
+.div .l i{background:var(--bad)}
+.div .r i{background:var(--good)}
+.div .v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums;margin-bottom:16px}
+th,td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--grid);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--mut);font-weight:600;font-size:13px}
+tr.hl td{background:color-mix(in srgb,var(--ac) 16%,transparent);font-weight:700}
+.good{color:var(--good)}.bad{color:var(--bad)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-bottom:16px}
+.steps div{background:var(--card);border-radius:12px;padding:14px 16px}
+.steps b{display:block;font-size:13px;color:var(--mut);font-weight:600;margin-bottom:4px}
+.steps strong{font-size:17px;display:block;margin-bottom:4px}
+.steps p{font-size:15px;margin:0;color:#D5D9E0}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin-bottom:16px}
+.flow div{background:var(--card);border-radius:10px;padding:10px 14px;text-align:center}
+.flow b{display:block;font-size:24px}
+.flow span{font-size:13px;color:var(--mut)}
+.flow em{align-self:center;font-style:normal;font-size:24px;color:var(--mut)}
+.flow .tot{background:var(--ac);color:#0E1116}.flow .tot span{color:#0E1116}
+.quote{border-left:4px solid var(--ac);padding:4px 0 4px 16px;font-size:18px;font-weight:600;margin:8px 0 16px;max-width:60ch}
+.calc{background:var(--card);border-radius:14px;padding:18px;display:grid;gap:16px}
+.calc .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:12px}
+.calc label{display:grid;gap:4px;font-size:13px;color:var(--mut);font-weight:600}
+.calc input{font:600 16px Inter,system-ui,sans-serif;min-height:44px;padding:0 10px;border-radius:8px;border:1px solid var(--grid);background:var(--bg);color:var(--ink);width:100%}
+.calc .out{display:flex;flex-wrap:wrap;gap:12px}
+.calc .out div{background:var(--card2);border-radius:10px;padding:10px 14px;flex:1 1 160px}
+.calc .out b{display:block;font-size:28px;color:var(--ac)}
+.calc .out span{font-size:13px;color:var(--mut)}
+.sort th button{all:unset;cursor:pointer;min-height:36px;display:inline-flex;align-items:center}
+.sort th button:focus-visible{outline:2px solid var(--ac)}
+.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+.gl div{background:var(--card);border-radius:12px;padding:14px 16px;font-size:15px}
+.gl b{display:block;margin-bottom:4px}
+.pn{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.pn a{background:var(--card);border-radius:12px;padding:16px;text-decoration:none;display:grid;gap:4px;min-height:44px}
+.pn a span{color:var(--mut);font-size:13px}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px;margin-bottom:16px}
+.vids video{border-radius:12px;width:100%;background:var(--card)}
+.draft{background:#3D1A25;color:var(--bad);border-radius:6px;padding:2px 8px;font-size:13px;font-weight:700}
+
+.nl{background:var(--card2);border-block:1px solid var(--grid)}.nl .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}.nl p{color:#D5D9E0;margin-top:10px}.nl iframe{width:100%;height:320px;border:0;border-radius:12px;background:#fff;margin-bottom:10px}@media(max-width:820px){.nl .wrap{grid-template-columns:minmax(0,1fr)}}
+header.top .secnav{display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:8px;margin-top:12px;padding-bottom:2px;overflow-x:auto}
+.secnav a{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:20px;background:var(--card);text-decoration:none;font-weight:600;font-size:15px;border:1px solid transparent}
+.secnav a i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.secnav a:hover,.secnav a[aria-current=page]{border-color:var(--c);background:var(--card2)}
+.shead{background:var(--band);border-bottom:4px solid var(--ac)}
+.shead .wrap{display:grid;gap:12px}
+.shead p{font-size:18px;color:#D5D9E0;margin:0}
+.ahead.pl .wrap{grid-template-columns:minmax(0,1fr) minmax(0,320px);align-items:start;column-gap:clamp(20px,4vw,56px)}
+.ahead.pl .wrap>*:not(.ficha){grid-column:1}
+.ficha{grid-column:2;grid-row:1 / span 6;background:var(--card);border-radius:16px;padding:18px;display:grid;gap:12px}
+.stage{height:300px;perspective:900px;display:grid;place-items:center;position:relative;background:radial-gradient(circle at 50% 85%,color-mix(in srgb,var(--ac) 22%,transparent),transparent 60%)}
+.spin{width:150px;height:290px;position:relative;transform-style:preserve-3d;animation:spin 7s linear infinite}
+.spin svg{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden}
+.spin svg.back{transform:rotateY(180deg)}
+@keyframes spin{to{transform:rotateY(360deg)}}
+.ficha h3{font-size:22px}
+.ficha dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0;font-size:15px}
+.ficha dt{color:var(--mut)}.ficha dd{margin:0;font-weight:600;text-align:right}
+@media(max-width:820px){.ahead.pl .wrap{grid-template-columns:minmax(0,1fr)}.ficha{grid-column:1;grid-row:auto;order:1}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+#lb{position:fixed;inset:0;background:rgba(5,7,10,.92);display:none;align-items:center;justify-content:center;padding:16px;z-index:10;cursor:zoom-out}
+#lb.on{display:flex}
+#lb img{max-height:100%;border-radius:8px}
+#lb button{position:absolute;top:12px;right:12px;min-width:44px;min-height:44px;border-radius:22px;border:0;background:var(--card2);color:var(--ink);font-size:22px;cursor:pointer}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.sec{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:minmax(0,120px) minmax(0,1fr) auto}.div{grid-template-columns:minmax(0,100px) minmax(0,1fr) minmax(0,1fr) 46px}}
+@media(max-width:600px){table{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<header class="top band">
+  <div class="wrap">
+    <a class="brand" href="./" id="homelink">
+      <svg class="ball" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#F2A93B"/><path d="M2 20h36M20 2v36M7 7c7 6 7 20 0 26M33 7c-7 6-7 20 0 26" stroke="#0E1116" stroke-width="2" fill="none"/></svg>
+      <span>El rincón del Moneyball<small>Baloncesto con datos · por @DiegoDeLaPinta</small></span>
+    </a>
+    <a class="xlink" href="https://x.com/DiegoDeLaPinta">Seguir en X</a>
+  </div>
+  <nav class="wrap secnav scroll" id="secnav" aria-label="Secciones del blog"></nav>
+</header>
+<main id="app"><p class="band">Cargando…</p></main>
+<footer class="band"><div class="wrap">El rincón del Moneyball · Cada análisis que publico en X, ampliado con más datos y contexto. Datos de Data4Basket salvo que se indique otra fuente. Por @DiegoDeLaPinta.</div></footer>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Imagen ampliada"><button type="button" aria-label="Cerrar">×</button><img alt=""></div>
+<script>
+const DATA = {"web": true, "posts": [{"slug": "gimnasia-lp", "sec": "equipo", "fecha": "2026-12-18", "liga": "La Liga Argentina", "titulo": "Gimnasia (LP): cuida el balón, pero sufre en el rebote", "corto": "6-5, 33º de 34 en rebote y 4-0 cuando cierra su aro.", "resumen": "Previa del Unión MDP–Gimnasia. El Lobo va 6-5, tira bien los libres y no regala balones, pero es de los peores equipos de la liga en rebote. Cuando supera el 71.9% de rebote defensivo, no ha perdido.", "tuits": ["🏀📊 Previa: @GimnasiaBasquet visita hoy a @clubunionmdp (21:30)\n\nAsí llega el Lobo, 6-5:\n✅ 1.3 asistencias por pérdida (10º)\n✅ 73.3% en tiros libres (6º)\n⚠️ 33º de 34 en % de rebote\n\n🔑 Con más del 71.9% de rebote defensivo: 4-0\n\n#LigaArgentina #LAB", "🗺️ Dónde tira y quién marca la diferencia:\n\nCastellani (+32), Pelorosso (+30) y Gutiérrez Conde (+26) son los que más mejoran al equipo en pista.\n\n59% en la pintura (152/257) y 32.5% en triples."], "alt": ["Informe de Gimnasia (LP) en La Liga Argentina 2026/27 tras 11 partidos (6-5). Puesto entre 34 equipos en 17 estadísticas: destaca en tiros libres (73.3%, 6º), faltas cometidas (8º), asistencias por pérdida y % de pérdidas (10º) y tiro real (55.7%, 11º). Lo más flojo es el rebote: 30º en rebote defensivo, 31º en ofensivo y 33º en total (45.7%). Rating ofensivo 102.3 (22º), defensivo 107.9 (29º) y neto -5.6 (26º).", "Segunda parte del informe de Gimnasia (LP). Mapa de tiro de la temporada: 152/257 en la pintura (59%), 104/320 en triples (32.5%), con 15/35 desde la esquina derecha. Impacto en pista (rating neto con el jugador menos sin él): Castellani +32, Pelorosso +30, Gutiérrez Conde +26, Cueva +18, Boffelli -8, Cimperman -18, Pérez Disalvo -26 y Sanz Pierlorenzi -26. Últimos 5 partidos: victorias ante Racing (81-74) y Dep. Norte (86-81), y derrotas ante Dep. Viedma (70-86), Villa Mitre (77-84) y Pico FC (62-75)."], "url": "", "ficha": null}, {"slug": "baskonia-paris", "sec": "partido", "fecha": "2026-12-19", "liga": "EuroLeague", "titulo": "Baskonia 100-83 Paris: un partido ganado desde el tiro", "corto": "68% de tiro efectivo, 23/32 en la zona y Sedekerskis desde el banquillo.", "resumen": "Jornada 18 de la EuroLeague. Baskonia rompió el partido en el primer cuarto y nunca volvió a ir por debajo: 13/23 en triples, 46 puntos en la pintura y un banquillo que sumó 68.", "tuits": ["🏀📊 @Baskonia arrolló a @ParisBasketball (100-83) desde el tiro\n\n🎯 68% eFG y 13/23 en triples\n🎨 46 puntos en la pintura (23/32)\n💥 16-8 en el 1º cuarto y nunca más por debajo\n⭐ Sedekerskis: +6.7 desde el banquillo\n\nAsí se decidió 👇\n#EuroLeague", "🗺️ Dónde y quién lo decidió:\n\n🔥 Baskonia, 23/32 en la zona (72%)\n🧱 Paris, solo 13 de 34 triples (38%)\n⭐ Sedekerskis: 15 pts, 7 reb y +21\n📈 Smits (+3.7) y Spagnolo (+3.0) completan el podio\n🛡️ En Paris solo se salvó Dokossi: 12 pts, 5/6 y +3.2\n\n#EuroLeague"], "alt": ["Informe del Kosner Baskonia 100-83 Paris Basketball de la EuroLeague. Parciales 31-20, 32-24, 24-25 y 13-14. Four Factors: Baskonia gana en tiro (+11.3 puntos, 68% eFG frente a 56.8%) y rebote ofensivo; Paris en pérdidas y tiros libres. Rachas 16-8, 10-5 y 11-3 de Baskonia. Comparativa de rating ofensivo 125.0 frente a 106.4, triples 13/23 frente a 13/34 y 46 puntos en la pintura frente a 32.", "MVP Tadas Sedekerskis, 15 puntos, 7 rebotes, 3 asistencias, +21 y +6.7 de contribución. Mapas de tiro: Baskonia 23/32 en la zona; Paris 13/34 en triples. Nombres propios: Lawson, Dokossi, Duarte y Alize Johnson. Contribución por jugador: Sedekerskis +6.7 lidera, Johnson -6.4 la peor."], "url": "", "ficha": null}, {"slug": "halcones-toros", "sec": "dentro", "fecha": "2026-12-20", "liga": "CIBACOPA (México)", "titulo": "Desde dentro: cómo le dimos la vuelta a la serie", "corto": "De perder de 22 a ganar la serie 4-2 con tres decisiones.", "resumen": "Halcones de Obregón contra Toros Laguna, CIBACOPA 2026. Perdimos de 22 el 4º partido y la serie se puso 2-2. Esto es lo que vimos esa noche y lo que cambiamos para ganar los dos siguientes.", "tuits": ["🔍 Desde dentro | Cómo le dimos la vuelta a una serie\n\n@halconesobregon vs Toros Laguna, 2-2 tras perder de 22 el 4º partido.\n\nEsa noche vimos 3 cosas:\n❌ 15 pérdidas y 22 puntos de Toros tras ellas\n❌ Solo 11 asistencias, por sus 22\n❌ Glynn, 28 pts con 6/10 en triples\n\n🧵👇", "✅ Lo que cambiamos del 4º al 6º partido:\n\n🛡️ Pérdidas: 15 ➡️ 11 ➡️ 6\n🤝 Asistencias: 11 ➡️ 13 ➡️ 23\n💪 Rebote defensivo: 21 ➡️ 24 ➡️ 32\n🔒 Puntos recibidos: 106 ➡️ 85 ➡️ 72\n\nGanamos los dos y la serie, 4-2 🦅\n\n¿Qué miráis vosotros tras una derrota así? 👇\n#CIBACOPA"], "alt": ["Desde dentro. Serie de Halcones de Obregón contra Toros Laguna en la CIBACOPA 2026: victoria 90-88, derrota 87-90, victoria 87-83, derrota 84-106 en el 4º partido, victoria 88-85 y victoria 89-72. En el 4º partido, Halcones tuvo 15 pérdidas por 7 de Toros, 11 asistencias por 22, 9 puntos tras pérdida por 22 y anotó 114 puntos por 100 posesiones frente a 142.3. Diagnóstico: regalamos el balón, jugamos solos y les dejamos cómodos (Glynn, 28 puntos con 6/10 en triples).", "Lo que cambió del 4º al 6º partido: pérdidas 15, 11 y 6; asistencias 11, 13 y 23; rebote defensivo 21, 24 y 32; puntos recibidos 106, 85 y 72. Decisiones: cuidar el balón, mover el balón antes de tirar y cerrar el rebote para bajar su ritmo. Serie 4-2 para Halcones."], "url": "", "ficha": null}, {"slug": "metrica-posesiones", "sec": "metrica", "fecha": "2026-12-21", "liga": "La Liga Argentina", "titulo": "Métrica #1: posesiones y ritmo", "corto": "Contar puntos sin contar posesiones engaña. Con calculadora.", "resumen": "Cómo se calculan las posesiones con la caja de estadísticas, paso a paso, y por qué cambian lo que pensamos de un equipo. El ejemplo: Gimnasia LP, que parece defender en la media y por posesión es de las peores defensas.", "tuits": ["📐 La métrica del lunes #1 | Posesiones y ritmo\n\nContar puntos sin contar posesiones engaña. Así se calculan:\n\n🏀 Tiros de campo\n➕ 0.44 × tiros libres\n➖ Rebotes ofensivos\n➕ Pérdidas\n\nEjemplo, @GimnasiaBasquet: ≈ 73.3 posesiones por partido\n\n🧵👇", "🔎 Por qué importa:\n\n🛡️ Gimnasia recibe 79.5 puntos: 16º de 34\n🐢 Pero juega lento: 74.4 de ritmo, 32º\n📉 Por posesión su defensa es 29º, la 6ª peor\n⚖️ Balance: −2.5 por partido, pero −5.6 por 100 posesiones\n\n¿Qué métrica os cuesta más entender? 👇\n#LigaArgentina"], "alt": ["Ficha sobre posesiones y ritmo con los datos de Gimnasia LP por partido: tiros de campo 60.9 + 0.44 × tiros libres 8.2 − rebotes ofensivos 6.2 + pérdidas 10.4 ≈ 73.3 posesiones (74.4 según Data4Basket). Ritmo 74.4 (32º de 34), rating ofensivo 102.3 (22º) y defensivo 107.9 (29º). También las cuatro formas de acabar una posesión.", "Gimnasia LP es 16º en puntos recibidos pero 29º en rating defensivo, y 25º en puntos pero 22º en rating ofensivo. Su diferencia es −2.5 por partido y −5.6 por 100 posesiones (26º)."], "url": "", "ficha": null}], "semana": [["Lunes", "metrica", "La métrica del lunes"], ["Martes", "joya", "Joya escondida"], ["Miércoles", "liga", "Toda la liga"], ["Jueves", "partido", "Partido"], ["Viernes", "jugador", "Previa de jugador"], ["Sábado", "equipo", "Previa de equipo"], ["Domingo", "dentro", "Desde dentro"]], "proxima": {"fecha": "2026-12-22", "sec": "joya"}, "newsletter": {"url": "https://elrincondelmoneyball.substack.com/", "embed": "https://elrincondelmoneyball.substack.com/embed"}, "page": "s:joya", "base": "../../"};
+</script>
+<script>
+{
+const SEC = {
+  metrica:{n:'La métrica del lunes',c:'#A78BFA'},
+  joya:{n:'Joya escondida',c:'#F2A93B'},
+  liga:{n:'Toda la liga',c:'#A3E635'},
+  partido:{n:'Partido',c:'#5B9CF5'},
+  equipo:{n:'Previa de equipo',c:'#2BB3A3'},
+  jugador:{n:'Previa de jugador',c:'#F2A93B'},
+  dentro:{n:'Desde dentro',c:'#FB923C'},
+  sabado:{n:'Encuesta o comparativa',c:'#94A3B8'}
+};
+const D = DATA;
+const WEB = !!D.web, BASE = D.base||'', IMG = BASE+'img/';
+const L = slug => slug ? (WEB ? BASE+slug+'/' : '#'+slug) : (WEB ? (BASE||'./') : '#');
+const A = (slug,t) => D.posts.some(p=>p.slug===slug && (WEB||num(p.fecha)<=today||all())) ? `<a href="${L(slug)}">${t}</a>` : t;
+const nlBox = () => D.newsletter&&D.newsletter.url ? `<section class="band nl"><div class="wrap"><div><h2>Artículos extra en tu correo</h2><p>Análisis que no salen en X: más datos, más contexto y las joyas antes que nadie. Gratis.</p></div><div>${D.newsletter.embed?`<iframe src="${D.newsletter.embed}" title="Suscripción a la newsletter" loading="lazy"></iframe>`:''}<a class="xlink" href="${D.newsletter.url}">Ver la newsletter en Substack</a></div></div></section>` : '';
+const fmt1 = x => (Math.round(x*10)/10).toFixed(1);
+const sg = x => (x>0?'+':x<0?'−':'')+fmt1(Math.abs(x));
+const pct = (a,b) => b? Math.round(a/b*1000)/10 : 0;
+const mention = s => s.replace(/(@\w+|#\w+)/g,'<span class="m">$1</span>');
+
+/* piezas */
+const bars = (rows,o={}) => {
+  const max = o.max || Math.max(...rows.map(r=>Math.abs(r[1])));
+  return `<div class="bars">${rows.map(r=>`<div class="bar"><span>${r[0]}</span><div class="tr"><div class="fi" style="width:${Math.max(2,Math.abs(r[1])/max*100)}%;${r[3]?'background:'+r[3]:''}"></div></div><span class="v">${r[2]??r[1]}</span></div>`).join('')}</div>`;
+};
+const diverge = (rows) => {
+  const max = Math.max(...rows.map(r=>Math.abs(r[1])));
+  return rows.map(r=>`<div class="div"><span>${r[0]}</span><div class="l">${r[1]<0?`<i style="width:${Math.abs(r[1])/max*100}%"></i>`:''}</div><div class="r">${r[1]>0?`<i style="width:${r[1]/max*100}%"></i>`:''}</div><span class="v ${r[1]>0?'good':r[1]<0?'bad':''}">${r[2]??sg(r[1])}</span></div>`).join('');
+};
+const table = (h,rows,cls='') => `<div class="scroll"><table class="${cls}"><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr${r.hl?' class="hl"':''}>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const big = items => `<div class="big">${items.map(i=>`<div><b${i[2]?` class="${i[2]}"`:''}>${i[0]}</b><span>${i[1]}</span></div>`).join('')}</div>`;
+const steps = items => `<div class="steps">${items.map(i=>`<div><b>${i[0]}</b><strong${i[3]?` class="${i[3]}"`:''}>${i[1]}</strong><p>${i[2]}</p></div>`).join('')}</div>`;
+const sec = (id,h,lead,body) => `<section class="sec" id="${id}"><div><h2>${h}</h2>${lead?`<p class="lead">${lead}</p>`:''}</div><div>${body}</div></section>`;
+const tono = t => t==='bueno'?'good':t==='mejorar'?'bad':'';
+const zonas = t => {
+  const nm = {zona:'Pintura',media_izq:'Media, lado izq.',media_frontal:'Media, frontal',media_der:'Media, lado der.',esquina_izq:'Triple, esquina izq.',triple_izq:'Triple, lado izq.',triple_frontal:'Triple, frontal',triple_der:'Triple, lado der.',esquina_der:'Triple, esquina der.'};
+  return Object.keys(nm).filter(k=>t[k]&&t[k][1]).map(k=>[nm[k],t[k][0]+'/'+t[k][1],pct(...t[k]).toFixed(1)+'%']);
+};
+
+const G = {
+  pos:['Posesiones','Cada vez que un equipo tiene el balón hasta que lo pierde, anota o el rival coge el rebote. Se estiman con tiros de campo + 0.44 × tiros libres − rebotes ofensivos + pérdidas.'],
+  ritmo:['Ritmo','Posesiones por cada 40 minutos. Dice si un equipo juega rápido o lento, no si juega bien.'],
+  rtg:['Rating ofensivo y defensivo','Puntos anotados (ofensivo) o recibidos (defensivo) cada 100 posesiones. Quitan el efecto del ritmo.'],
+  net:['Rating neto','Rating ofensivo menos defensivo. Por cuántos puntos gana o pierde un equipo cada 100 posesiones.'],
+  efg:['eFG% (tiro efectivo)','Porcentaje de tiro de campo que da a cada triple un 50% más de valor que a un tiro de 2.'],
+  ts:['Tiro real (TS%)','Eficiencia de tiro que incluye triples y tiros libres: puntos ÷ (2 × (tiros de campo + 0.44 × tiros libres)).'],
+  ff:['Four Factors','Los cuatro factores de Dean Oliver que explican la mayoría de partidos: tiro (eFG%), pérdidas, rebote ofensivo y tiros libres.'],
+  contrib:['Contribución','Estimación de Data4Basket de los puntos que un jugador aporta al marcador de su equipo frente a un jugador medio.'],
+  onoff:['Impacto con y sin','Rating neto del equipo con el jugador en pista menos el rating neto sin él.'],
+  reb:['% de rebote','Porcentaje de los rebotes disponibles que coge un equipo o jugador mientras está en pista.'],
+  uso:['% de uso','Porcentaje de las posesiones de su equipo que un jugador termina (tiro, pérdida o libres) mientras está en pista.'],
+  perc:['Percentil','Porcentaje de jugadores de la liga que están por debajo. 98 quiere decir que solo un 2% está por encima.'],
+  r:['Relación (r)','Coeficiente de correlación entre −1 y 1. Cerca de 0, no hay relación; cerca de 1, las dos cosas van juntas.']
+};
+
+/* contenido ampliado de cada entrada */
+const BODY = {
+'gimnasia-lp': d => {
+  const z = zonas(d.tiro);
+  return sec('llega','Cómo llega','Hasta el 30 de noviembre, 11 partidos',
+    big([['6-5','balance · 13º en victorias'],['−5.6','rating neto · 26º de 34','bad'],['102.3','rating ofensivo · 22º'],['107.9','rating defensivo · 29º','bad']]) +
+    `<p>El balance dice equipo de mitad de tabla. Por posesión, Gimnasia está más abajo: pierde 5.6 puntos cada 100 posesiones y solo ocho equipos lo hacen peor. Juega muy lento (74.4 posesiones, 32º de 34), y eso hace que sus números por partido parezcan mejores de lo que son. Lo explico a fondo en ${A('metrica-posesiones','la métrica del lunes #1')}.</p><p>Además llegaba con tres derrotas seguidas: Dep. Viedma, Villa Mitre y Pico FC.</p>`) +
+  sec('liga','Dónde está en la liga','Puesto entre 34 equipos en cada estadística. Barra más larga, mejor puesto',
+    bars(d.liga.map(r=>[r[0], 35-r[2], `${r[1]} <small>${r[2]}º</small>`, r[2]<=11?'var(--good)':r[2]>=27?'var(--bad)':'#6B7280']),{max:34}) +
+    `<p>Lo que hace bien es cuidar el balón y tirar: 6º en tiros libres, 10º en asistencias por pérdida y en % de pérdidas, y 11º en tiro real. El problema está abajo del todo: 30º en rebote defensivo, 31º en ofensivo y 33º en rebote total.</p>`) +
+  sec('claves','Las claves para ganar','Balance cuando se cumple cada condición y cuando no',
+    table(['Condición','Se cumple','No se cumple'], d.claves.filas.map(r=>[r[0],`<span class="${r[3]?'good':'bad'}">${r[1]}</span>`,r[2]])) +
+    `<p class="quote">Cuando supera el 71.9% de rebote defensivo, Gimnasia va 4-0. Cuando el rival anota más de 8 puntos al contraataque, va 0-5.</p><p>Las dos ideas van juntas: si no cierra el rebote y pierde balones, el rival corre. Con su ritmo lento, cada contraataque recibido pesa más.</p>`) +
+  sec('tiro','Dónde tira','Toda la temporada',
+    big(d.tiro_resumen.map(r=>[r[1],r[0]])) + table(['Zona','Anotados/intentos','%'], z)) +
+  sec('quien','Quién marca la diferencia','Impacto con y sin el jugador y la rotación media',
+    `<h3 style="margin-bottom:10px">Impacto en pista</h3><p class="meta">${d.impacto.nota}</p>` + diverge(d.impacto.filas.map(r=>[r[0],r[1],(r[1]>0?'+':'−')+Math.abs(r[1])])) +
+    `<h3 style="margin:22px 0 10px">La rotación</h3>` + table(['Jugador','Min','Pts','Reb','Ast','Val'], d.tabla.filas) +
+    `<p>Castellani es el que más juega y el que más mejora al equipo: 12.5 puntos, 6.6 rebotes y 3.3 asistencias. Gutiérrez Conde, con 9.5 rebotes, es el que más rebotea de la rotación y el tercero en impacto (+26).</p>`) +
+  sec('ultimos','Últimos 5 partidos','Marcador con Gimnasia primero',
+    table(['Fecha','Rival','','Marcador','Rebotes y asistencias'], d.resultados.filas.map(r=>[r[0],r[1],`<span class="${r[2]==='V'?'good':'bad'}">${r[2]}</span>`,r[3],r[4]])) +
+    `<p>Las dos victorias llegaron con 32 y 38 rebotes. En la derrota más dura, ante Dep. Viedma (70-86), cogió solo 21.</p>`);
+},
+'baskonia-paris': d => {
+  const L=d.local,V=d.visitante; let a=0,b=0;
+  const cum = L.parciales.map((x,i)=>{a+=x;b+=V.parciales[i];return [`${i+1}º cuarto`,`${x}-${V.parciales[i]}`,`${a}-${b}`, `<span class="${a-b>0?'good':'bad'}">${a-b>0?'+':'−'}${Math.abs(a-b)}</span>`]});
+  return sec('marcador','El marcador cuarto a cuarto','Kosner Baskonia primero',
+    big([['100-83','resultado final'],['63-44','al descanso'],['13/23','triples de Baskonia (57%)','good']]) +
+    table(['Cuarto','Parcial','Acumulado','Diferencia'],cum) +
+    `<p>Baskonia ganó los dos primeros cuartos (+11 y +8), se fue al descanso 19 arriba y después administró: Paris ganó el 3º y el 4º, pero por un punto cada uno.</p>`) +
+  sec('factores','Los Four Factors','Puntos de ventaja que da cada factor',
+    bars(d.factores.map(f=>[f.factor+`<br><small>${f.local} · ${f.visitante}</small>`, f.ventaja, `${f.gana==='local'?'BKN':'PAR'} +${fmt1(f.ventaja)}`, f.gana==='local'?'#F2596B':'#D8DAE3'])) +
+    `<p>El tiro lo explica casi todo: 68% de tiro efectivo de Baskonia contra 56.8% de Paris, más de 11 puntos de diferencia solo por ahí. Paris solo ganó en pérdidas y tiros libres, y por muy poco.</p>`) +
+  sec('comparativa','La comparativa completa','',
+    table(['Estadística','Baskonia','Paris'], d.comparativa.map(r=>[r[0], r[1]+(r[4]==='%'?'%':''), r[2]+(r[4]==='%'?'%':'')]))) +
+  sec('rachas','Las rachas','Los parciales que rompieron el partido',
+    steps(d.rachas.map(r=>[r.tiempo, r.parcial+' de Baskonia', r.jugador])) ) +
+  sec('tiro','Dónde y cómo tiraron','Mapa de tiro por zonas',
+    `<div class="tweets" style="gap:16px"><div><h3 style="margin-bottom:8px">Baskonia</h3>${table(['Zona','T','%'],zonas(d.tiro.local))}</div><div><h3 style="margin-bottom:8px">Paris</h3>${table(['Zona','T','%'],zonas(d.tiro.visitante))}</div></div><p>Baskonia atacó el aro (23/32 en la zona) y solo tiró 23 triples, pero metió 13. Paris tiró 34 triples y se quedó en 13.</p>`) +
+  sec('jugadores','La contribución de cada jugador','Puntos aportados frente a un jugador medio',
+    `<h3 style="margin-bottom:10px">Baskonia</h3>`+diverge([...d.contribucion.local].sort((x,y)=>y[1]-x[1])) +
+    `<h3 style="margin:22px 0 10px">Paris</h3>`+diverge([...d.contribucion.visitante].sort((x,y)=>y[1]-x[1])) +
+    `<p><b>MVP: Tadas Sedekerskis</b>, desde el banquillo en 26 minutos: 15 puntos, 7 rebotes, 3 asistencias, +21 y 27 de valoración. Baskonia sacó 68 puntos de su banquillo.</p><p>En Paris jugó Mouhamed Faye (+1.7), al que dedico ${A('joya-faye','la joya escondida del 22 de diciembre')}.</p>`) +
+  sec('nombres','Nombres propios','',
+    steps(d.destacados.map(x=>[x.titulo.charAt(0)+x.titulo.slice(1).toLowerCase(), x.nombre, x.dato])));
+},
+'halcones-toros': d => {
+  return sec('serie','La serie','Partido a partido, desde el lado de Halcones',
+    table(['Partido','','Marcador','Dónde'], d.serie.map((r,i)=>{const x=[r[0],`<span class="${r[1]==='V'?'good':'bad'}">${r[1]}</span>`,r[2],r[3]]; if(i===d.marca)x.hl=1; return x;})) +
+    `<p>Después del 4º partido la serie estaba 2-2 y veníamos de perder de 22 fuera de casa. Era el momento de pararse y mirar el vídeo y los datos con calma.</p>`) +
+  sec('p4','El 4º partido: 84-106','Halcones frente a Toros Laguna',
+    table(['','Halcones','Toros'], d.p4.map(r=>[r[0],`<span class="bad">${r[1]}</span>`,r[2]]))) +
+  sec('vimos','Lo que vimos','Mi diagnóstico al volver al vídeo',
+    steps(d.vimos.map(v=>[v.dato,v.titulo,v.texto]))) +
+  sec('cambio','Lo que cambió','Del 4º al 6º partido',
+    d.evolucion.map(e=>`<h3 style="margin:4px 0 8px">${e.titulo}</h3><div class="flow">${e.valores.map((v,i)=>`${i?'<em>→</em>':''}<div${i===2?' class="tot"':''}><b>${v}</b><span>${e.etiquetas[i]}</span></div>`).join('')}</div>`).join('')) +
+  sec('decidimos','Las tres decisiones','',
+    steps(d.decidimos.map((x,i)=>['Decisión '+(i+1),x.titulo,x.texto])) +
+    big([[d.final,'serie para Halcones','good']]) + `<p>${d.final_texto}</p><p class="quote">${d.lectura.replace('Mi lectura: ','')}</p>`);
+},
+'metrica-posesiones': d => {
+  const t=d.teoria, f=t.formula;
+  return sec('que','Qué es una posesión','',
+    `<p>${t.definicion}</p><div class="flow">${f.terminos.map(x=>`${x[0]?`<em>${x[0]}</em>`:''}<div><b>${x[2]}</b><span>${x[1]}<br>${x[3]}</span></div>`).join('')}<em>≈</em><div class="tot"><b>${f.total}</b><span>posesiones</span></div></div><p class="meta">${t.nota_formula}</p>`) +
+  sec('acaba','Cómo acaba una posesión',t.sub_finales,
+    steps(t.finales.map(x=>['',x[0],x[1],tono(x[2])]))) +
+  sec('ritmo','De posesiones a ritmo y ratings',t.ejemplo.sub,
+    steps(t.ejemplo.pasos.map(x=>[x[0],x[1],x[2],tono(x[3])]))) +
+  sec('importa','Por qué importa',d.caso.sub,
+    table(['','Por partido','Por 100 posesiones'], d.caso.pendiente.filas.map(r=>[r[0],`${r[1]}º <small class="meta">${r[2]}</small>`,`<span class="${tono(r[5])}">${r[3]}º</span> <small class="meta">${r[4]}</small>`])) +
+    `<p class="quote">${d.caso.lectura}</p>` +
+    bars(d.caso2.filas.map(r=>[r[0],r[1],'−'+fmt1(r[1])+(r[2]?` <small>${r[2]}</small>`:''),r[3]==='mejorar'?'var(--bad)':'#6B7280']),{max:d.caso2.max}) + `<p>${d.caso2.lectura}</p>`) +
+  sec('calcula','Calcúlalas tú','Cambia los números de cualquier equipo. Vienen los de Gimnasia LP por partido',
+    `<div class="calc"><div class="in">
+      <label for="c2">Tiros de 2 intentados<input id="c2" type="number" step="0.1" value="31.8" inputmode="decimal"></label>
+      <label for="c3">Triples intentados<input id="c3" type="number" step="0.1" value="29.1" inputmode="decimal"></label>
+      <label for="ctl">Tiros libres intentados<input id="ctl" type="number" step="0.1" value="18.7" inputmode="decimal"></label>
+      <label for="cro">Rebotes ofensivos<input id="cro" type="number" step="0.1" value="6.2" inputmode="decimal"></label>
+      <label for="cpe">Pérdidas<input id="cpe" type="number" step="0.1" value="10.4" inputmode="decimal"></label>
+      <label for="cpt">Puntos anotados<input id="cpt" type="number" step="0.1" value="77.0" inputmode="decimal"></label>
+    </div><div class="out"><div><b id="opos">–</b><span>posesiones estimadas</span></div><div><b id="ortg">–</b><span>rating ofensivo (puntos por 100 posesiones)</span></div></div>
+    <p class="meta" style="margin:0">Fórmula rápida de Dean Oliver. Data4Basket usa una fórmula completa y da a Gimnasia 75.3 posesiones por partido (74.4 cada 40 minutos), así que su rating oficial es 102.3.</p></div>`) +
+  sec('claves','Para llevarte','',
+    `<ol>${d.claves.map(c=>`<li>${c}</li>`).join('')}</ol><p>La semana siguiente: ${A('metrica-ratings','rating ofensivo, defensivo y neto')}.</p>`);
+},
+'metrica-ratings': d => {
+  const t=d.teoria, f=t.formula;
+  return sec('que','Qué es un rating','',
+    `<p>${t.definicion}</p><div class="flow">${f.terminos.map(x=>`${x[0]?`<em>${x[0]}</em>`:''}<div><b>${x[2]}</b><span>${x[1]}</span></div>`).join('')}<em>=</em><div class="tot"><b>${f.total}</b><span>rating ofensivo</span></div></div><p class="meta">${t.nota_formula}</p>`) +
+  sec('caras','Las tres caras',t.sub_finales, steps(t.finales.map(x=>['',x[0],x[1],tono(x[2])]))) +
+  sec('gim',t.ejemplo.titulo,t.ejemplo.sub, steps(t.ejemplo.pasos.map(x=>[x[0],x[1],x[2],tono(x[3])]))) +
+  sec('real','La clasificación real',d.caso.sub,
+    table(['Equipo','Por % de victorias','Por rating neto'], d.caso.pendiente.filas.map(r=>[r[0],`${r[1]}º <small class="meta">${r[2]}</small>`,`<span class="${tono(r[5])}">${r[3]}º</span> <small class="meta">${r[4]}</small>`])) +
+    `<p class="quote">${d.caso.lectura}</p><p>La tabla completa de los 34 equipos, con ritmo y ratings, está en ${A('liga-ritmo','¿Correr da victorias?')}</p>`) +
+  sec('ganar','¿Qué va más con ganar?',d.caso2.sub,
+    bars([...d.caso2.filas.map(r=>[r[0],r[1],r[1].toFixed(2),r[3]==='bueno'?'var(--good)':'']),['Ritmo',0.01,'0.01','#6B7280']],{max:1}) + `<p>${d.caso2.lectura}</p>`) +
+  sec('claves','Para llevarte','',`<ol>${d.claves.map(c=>`<li>${c}</li>`).join('')}</ol>`);
+},
+'joya-faye': d => {
+  const cats = Object.keys(d.categorias);
+  return sec('quien','Quién es','Paris Basketball · Betclic Élite 2026/27',
+    big([['21','años · 206 cm · Senegal'],['16.9','minutos por partido'],['9-1','Paris en sus partidos','good'],['13%','de uso: casi no pide el balón']]) +
+    `<p>Un pívot joven en un equipo de EuroLeague, con pocos minutos y pocos tiros. Por eso casi nadie habla de él. Pero cuando se miran sus números por minuto y por posesión, aparece entre los mejores de la liga francesa en lo que hace un pívot: rebotear, proteger el aro y acabar cerca de la canasta.</p>`) +
+  sec('perc','Sus percentiles','% de los 211 jugadores de la liga que están por debajo',
+    cats.map(c=>`<h3 style="margin:4px 0 8px">${c}</h3>`+bars(d.pizza.filter(p=>p[3]===c).map(p=>[p[0],p[2],`${p[1]} <small>${p[2]}</small>`,p[2]>=80?'var(--good)':p[2]<=30?'var(--bad)':d.categorias[c]]),{max:100})).join('') +
+    `<p>Los percentiles bajos tienen explicación: el 15 de uso es su rol (no le buscan) y el 13 en tiros libres (6/16) es lo único que de verdad tiene que mejorar.</p>`) +
+  sec('tiro','Dónde anota','',
+    big(d.tiro_resumen.map(r=>[r[1],r[0]])) + `<p>Los 39 tiros de campo de la temporada, todos en la pintura. Ni un tiro de media distancia ni un triple. Sabe lo que es y no sale de ahí.</p>`) +
+  sec('impacto','Con él y sin él',d.con_sin.nota,
+    table(['','Con Faye','Sin Faye','Diferencia'], d.con_sin.filas.map(r=>{const df=r[1]-r[2];return [r[0],fmt1(r[1]),fmt1(r[2]),`<span class="${(r[3]?df>0:df<0)?'good':'bad'}">${sg(df)}</span>`]})) +
+    `<p class="quote">Con Faye en pista, Paris recibe 5.8 puntos menos cada 100 posesiones.</p><p>A cambio, Paris anota menos con él (108.7 contra 122.1), algo esperable en un pívot que casi no tira. Su sello es la defensa.</p>`) +
+  sec('parejas','Con quién más juega','Minutos juntos, +/-, rating neto y tiro real del dúo',
+    table(['Compañero','Min','+/-','Neto','TS%'], d.tabla.filas)) +
+  sec('partidos','Partido a partido','Puntos en cada partido de liga',
+    bars(d.partidos.filas.map(r=>[`${r[0]} <small class="${r[2]==='V'?'good':'bad'}">${r[2]}</small>`, Math.max(r[1],0.2), r[1]]),{max:10}) +
+    `<p>Media de ${d.partidos.media} puntos. No es un anotador, y no hace falta. Ojo: con solo una derrota en 10 partidos, las claves de victoria todavía no dicen mucho.</p><p>También le vimos en EuroLeague en el ${A('baskonia-paris','Baskonia 100-83 Paris')}, con +1.7 de contribución.</p>`);
+},
+'liga-ritmo': d => {
+  return sec('hallazgo','El hallazgo','34 equipos de La Liga Argentina 2026/27',
+    big([['50.3%','victorias de los 17 más rápidos'],['50.6%','victorias de los 17 más lentos'],['−0.01','relación entre ritmo y victorias']]) +
+    `<p>He ordenado a los 34 equipos por ritmo, las posesiones que juegan por partido. Si correr diera victorias, los de arriba ganarían más. No pasa: las dos mitades ganan prácticamente lo mismo. El líder, Salta Basket, es 28º en ritmo.</p>`) +
+  sec('video','En vídeo','Las dos piezas animadas del hilo',
+    `<div class="vids"><video src="${IMG}liga-ritmo-1.mp4#t=0.5" controls muted playsinline preload="metadata"></video><video src="${IMG}liga-ritmo-2.mp4#t=0.5" controls muted playsinline preload="metadata"></video></div>`) +
+  sec('ganar','Lo que sí va con ganar','Relación con el % de victorias',
+    bars([['Rating neto',0.84,'+0.84','var(--good)'],['Defender bien (rating def.)',0.60,'+0.60'],['Rating ofensivo',0.54,'+0.54'],['Ritmo',0.01,'−0.01','#6B7280']],{max:1}) +
+    `<p class="quote">Correr no gana partidos. Ser eficiente, sí.</p><p>Defender bien cada posesión pesa incluso algo más que anotar. Por qué medir por 100 posesiones: ${A('metrica-posesiones','métrica #1')} y ${A('metrica-ratings','métrica #2')}.</p>`) +
+  sec('tabla','La tabla completa','Pulsa una columna para ordenar. Gimnasia LP, resaltado',
+    `<div class="scroll"><table class="sort" id="lt"><thead><tr>${['Equipo','% V','Ritmo','Rating of.','Rating def.','Neto'].map((h,i)=>`<th><button type="button" data-k="${i}">${h}</button></th>`).join('')}</tr></thead><tbody></tbody></table></div><p class="meta">Ritmo en posesiones por partido. Media de la liga: 77.3.</p>`);
+}
+};
+const GLOS = {'gimnasia-lp':['rtg','net','ts','reb','onoff','ritmo'],'baskonia-paris':['ff','efg','ts','rtg','contrib'],'halcones-toros':['pos','rtg'],'metrica-posesiones':['pos','ritmo','rtg','net'],'metrica-ratings':['rtg','net','r','ritmo'],'joya-faye':['perc','ts','reb','uso','onoff'],'liga-ritmo':['ritmo','rtg','net','r']};
+
+/* utilidades */
+const today = (()=>{const n=new Date();return n.getFullYear()*10000+(n.getMonth()+1)*100+n.getDate()})();
+const num = s => +s.replace(/-/g,'');
+const dt = s => {const [y,m,dd]=s.split('-').map(Number);return new Date(y,m-1,dd)};
+const fecha = s => dt(s).toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const fechaC = s => dt(s).toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'});
+let drafts=false;try{drafts=sessionStorage.getItem('borradores')==='1'}catch(e){}
+function all(){return _all()}
+const _all = () => {if(location.hash==='#borradores'){drafts=true;try{sessionStorage.setItem('borradores','1')}catch(e){}}return drafts};
+const posts = () => D.posts.filter(p=>WEB||all()||num(p.fecha)<=today).sort((a,b)=>b.fecha.localeCompare(a.fecha));
+const isDraft = p => !WEB && num(p.fecha)>today;
+const chip = p => `<span class="chip" style="background:${SEC[p.sec].c}">${SEC[p.sec].n}</span>${isDraft(p)?' <span class="draft">Programada</span>':''}`;
+const app = document.getElementById('app');
+const SDESC = {metrica:'Cada lunes, una métrica explicada paso a paso con un caso real.',joya:'Cada martes, un jugador que merece más atención de la que recibe. Aquí están todos los que vamos descubriendo.',liga:'Cada miércoles, una métrica para todos los equipos de una liga, en imagen y en vídeo.',partido:'Cada jueves, un partido analizado con datos: cómo se decidió y quién lo decidió.',jugador:'Cada viernes, la previa de un jugador antes de su partido.',equipo:'Cada sábado, la previa de un equipo: dónde está en su liga y qué necesita para ganar.',dentro:'Los domingos, análisis desde dentro del vestuario: qué vimos y qué cambiamos.'};
+const NAV = ['metrica','joya','liga','partido','jugador','equipo','dentro'];
+const SL = s => WEB ? BASE+'seccion/'+s+'/' : '#seccion-'+s;
+function nav(cur){document.getElementById('secnav').innerHTML = NAV.map(s=>`<a href="${SL(s)}" style="--c:${SEC[s].c}"${cur===s?' aria-current="page"':''}><i></i>${SEC[s].n}</a>`).join('')}
+const cards = list => list.map(p=>`<a class="card" href="${L(p.slug)}" style="--ac:${SEC[p.sec].c}"><img src="${IMG}${p.slug}-1.png" alt="" loading="lazy"><div><span>${chip(p)}</span><span class="meta">${fechaC(p.fecha)} · ${p.liga}</span><h3>${p.titulo}</h3><p>${p.corto}</p></div></a>`).join('');
+function section(s){
+  const list = posts().filter(p=>p.sec===s);
+  app.innerHTML = `<div style="--ac:${SEC[s].c}"><section class="band shead"><div class="wrap"><a class="back" href="${L()}">← Portada</a><h1>${SEC[s].n}</h1><p>${SDESC[s]}</p><p class="meta">${list.length===1?'1 entrada':list.length+' entradas'}</p></div></section>
+  <section class="band"><div class="wrap"><div class="grid">${cards(list) || '<p class="empty">Pronto llegará la primera entrada de esta serie.</p>'}</div></div></section></div>` + nlBox();
+}
+const svgPlayer = (k,back) => {const sk='#4B5260',b=k.base,t=k.trim;return `<svg class="${back?'back':'front'}" viewBox="0 0 200 390" aria-hidden="true">
+<circle cx="100" cy="42" r="24" fill="${sk}"/><rect x="90" y="60" width="20" height="18" fill="${sk}"/>
+<path d="M58 98 L40 190" stroke="${sk}" stroke-width="18" stroke-linecap="round" fill="none"/>
+<path d="M142 98 L166 150 L154 186" stroke="${sk}" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M60 80 Q100 70 140 80 L144 98 Q131 106 130 124 L133 206 L67 206 L70 124 Q69 106 56 98 Z" fill="${b}" stroke="${t}" stroke-width="4"/>
+${back?`<text x="100" y="118" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="15" fill="${t}">${k.apellido||''}</text>`:''}
+<text x="100" y="${back?168:162}" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="${back?46:40}" fill="${t}">${k.dorsal||''}</text>
+<path d="M64 204 L136 204 L142 270 L106 270 L100 244 L94 270 L58 270 Z" fill="${b}" stroke="${t}" stroke-width="4"/>
+<path d="M80 270 L78 350 M120 270 L123 350" stroke="${sk}" stroke-width="20" stroke-linecap="round"/>
+<path d="M78 342 L78 352 M123 342 L123 352" stroke="${t}" stroke-width="22"/>
+<ellipse cx="72" cy="362" rx="20" ry="9" fill="${t}"/><ellipse cx="129" cy="362" rx="20" ry="9" fill="${t}"/>
+${back?'':`<circle cx="158" cy="196" r="22" fill="#F2A93B"/><path d="M136 196 H180 M158 174 V218 M144 180 C152 188 152 204 144 212 M172 180 C164 188 164 204 172 212" stroke="#1A1208" stroke-width="2.5" fill="none"/>`}
+</svg>`};
+const fichaHTML = f => f ? `<aside class="ficha" aria-label="Ficha del jugador"><div class="stage"><div class="spin">${svgPlayer(f.kit,0)}${svgPlayer(f.kit,1)}</div></div><h3>${f.nombre}</h3><dl>${f.datos.map(d=>`<dt>${d[0]}</dt><dd>${d[1]}</dd>`).join('')}</dl></aside>` : '';
+let filtro = 'todo';
+
+function home(){
+  const ps = posts(); const h = ps[0];
+  const up = WEB ? D.proxima : D.posts.filter(p=>num(p.fecha)>today).sort((a,b)=>a.fecha.localeCompare(b.fecha))[0];
+  const secs = [...new Set(ps.map(p=>p.sec))];
+  const list = filtro==='todo'?ps.slice(1):ps.filter(p=>p.sec===filtro);
+  app.innerHTML = (h?`<section class="band"><div class="wrap hero" style="--ac:${SEC[h.sec].c}">
+    <button class="pic" type="button" data-zoom="${IMG}${h.slug}-1.png" aria-label="Ampliar imagen"><img src="${IMG}${h.slug}-1.png" alt="${h.alt[0]}"></button>
+    <div class="txt"><div>${chip(h)} <span class="meta">${fecha(h.fecha)}</span></div><h1>${h.titulo}</h1><p>${h.resumen}</p><a class="btn" href="${L(h.slug)}">Leer el análisis completo</a>
+    ${up?`<div class="next">Próxima entrada: <b>${fecha(up.fecha)}</b> · ${SEC[up.sec].n}</div>`:''}</div></div></section>`:'<section class="band"><p class="empty">Todavía no hay entradas.</p></section>') +
+  `<section class="band" style="padding-top:0"><div class="wrap"><h2>Todas las entradas</h2>
+    <div class="filters" role="group" aria-label="Filtrar por sección"><button type="button" data-f="todo" aria-pressed="${filtro==='todo'}">Todas</button>${secs.map(s=>`<button type="button" data-f="${s}" aria-pressed="${filtro===s}" style="--c:${SEC[s].c}"><i></i>${SEC[s].n}</button>`).join('')}</div>
+    <div class="grid">${cards(list) || '<p class="empty">Aquí aparecerán las entradas anteriores.</p>'}</div></div></section>` +
+  nlBox() + `<section class="band series"><div class="wrap"><h2>Una publicación cada día</h2><p class="meta" style="margin-top:10px">Cada día de la semana tiene su serie, y cada serie su color.</p><div class="week">${D.semana.map(w=>`<div style="--c:${SEC[w[1]].c}"><b>${w[0]}</b><span>${w[2]}</span></div>`).join('')}</div></div></section>`;
+}
+
+function article(p){
+  const ps = posts(); const i = ps.indexOf(p); const newer = ps[i-1], older = ps[i+1];
+  const c = SEC[p.sec].c;
+  const body = BODY[p.slug] ? BODY[p.slug](D.datos[p.slug]) : '';
+  const ids = [...body.matchAll(/<section class="sec" id="([^"]+)"><div><h2>([^<]+)/g)].map(m=>[m[1],m[2]]);
+  app.innerHTML = `<div style="--ac:${c}">
+  <section class="band ahead${p.ficha?' pl':''}"><div class="wrap">${fichaHTML(p.ficha)}<a class="back" href="${L()}">← Todas las entradas</a><div>${chip(p)} <span class="meta">${fecha(p.fecha)} · ${p.liga}</span></div><h1>${p.titulo}</h1><p>${p.resumen}</p>
+  <nav class="toc" aria-label="Secciones"><a href="#x" data-go="x">El hilo en X</a>${ids.map(x=>`<a href="#${x[0]}" data-go="${x[0]}">${x[1]}</a>`).join('')}<a href="#glosario" data-go="glosario">Glosario</a></nav></div></section>
+  <section class="band" id="x"><div class="wrap"><h2 style="margin-bottom:18px">El hilo en X</h2><div class="tweets">${p.tuits.map((t,k)=>`<article class="tw"><button type="button" data-zoom="${IMG}${p.slug}-${k+1}.png" aria-label="Ampliar imagen ${k+1}"><img src="${IMG}${p.slug}-${k+1}.png" alt="${p.alt[k]}" loading="lazy"></button><div class="t"><span class="n">${k?'Respuesta · imagen 2 de 2':'Tuit principal · imagen 1 de 2'}</span>${mention(t)}</div><details><summary>Texto alternativo de la imagen</summary>${p.alt[k]}</details></article>`).join('')}</div>
+  ${p.url?`<p style="margin-top:16px"><a class="xlink" href="${p.url}">Ver el hilo en X</a></p>`:''}</div></section>
+  <section class="band" style="background:var(--band)"><div class="wrap"><h2 style="margin-bottom:6px">El análisis ampliado</h2><p class="meta">Todo lo que no cabía en 280 caracteres.</p>${body}</div></section>
+  ${nlBox()}<section class="band" id="glosario"><div class="wrap"><h2 style="margin-bottom:18px">Glosario</h2><div class="gl">${(GLOS[p.slug]||[]).map(k=>`<div><b>${G[k][0]}</b>${G[k][1]}</div>`).join('')}</div></div></section>
+  <section class="band" style="padding-top:0"><div class="wrap pn">${older?`<a href="${L(older.slug)}"><span>← Anterior</span>${older.titulo}</a>`:''}${newer?`<a href="${L(newer.slug)}"><span>Siguiente →</span>${newer.titulo}</a>`:''}</div></section></div>`;
+  if(p.slug==='metrica-posesiones') calc();
+  if(p.slug==='liga-ritmo') ligaTable(D.datos['liga-ritmo']);
+}
+
+function calc(){
+  const ids=['c2','c3','ctl','cro','cpe','cpt'];
+  const run=()=>{const [a,b,t,r,pe,pt]=ids.map(i=>parseFloat(document.getElementById(i).value)||0);const pos=a+b+0.44*t-r+pe;document.getElementById('opos').textContent=pos>0?fmt1(pos):'–';document.getElementById('ortg').textContent=pos>0?fmt1(pt/pos*100):'–'};
+  ids.forEach(i=>document.getElementById(i).addEventListener('input',run)); run();
+}
+function ligaTable(d){
+  let k=2, dir=-1;
+  const tb=document.querySelector('#lt tbody');
+  const draw=()=>{const rows=[...d.equipos].sort((a,b)=>k===0?dir*a[0].localeCompare(b[0]):dir*(a[k]-b[k]));
+    tb.innerHTML=rows.map((r,i)=>`<tr${r[0]==='Gimnasia (lp)'?' class="hl"':''}><td>${i+1}. ${r[0]}</td><td>${fmt1(r[1])}%</td><td>${fmt1(r[2])}</td><td>${fmt1(r[3])}</td><td>${fmt1(r[4])}</td><td class="${r[5]>0?'good':r[5]<0?'bad':''}">${sg(r[5])}</td></tr>`).join('');
+    document.querySelectorAll('#lt th button').forEach(b=>b.parentElement.setAttribute('aria-sort',+b.dataset.k===k?(dir<0?'descending':'ascending'):'none'))};
+  document.querySelectorAll('#lt th button').forEach(b=>b.addEventListener('click',()=>{const n=+b.dataset.k;dir = n===k? -dir : (n===0||n===4?1:-1);k=n;draw()}));
+  draw();
+}
+
+function route(){
+  if(WEB){document.getElementById('homelink').href=L();const p=D.posts.find(x=>x.slug===D.page);const sp=(D.page||'').startsWith('s:')?D.page.slice(2):'';nav(p?p.sec:sp);p?article(p):sp?section(sp):home();return}
+  const s = location.hash.slice(1);
+  if(s.startsWith('seccion-')){nav(s.slice(8));section(s.slice(8));window.scrollTo(0,0);return}
+  nav('');
+  const p = D.posts.find(x=>x.slug===s && (all()||num(x.fecha)<=today));
+  if(p){article(p);window.scrollTo(0,0)} else home();
+}
+document.addEventListener('click',e=>{
+  const z=e.target.closest('[data-zoom]'); if(z){lbOpen(z.dataset.zoom,z.querySelector('img')?.alt||'');return}
+  const f=e.target.closest('[data-f]'); if(f){filtro=f.dataset.f;home();return}
+  const g=e.target.closest('[data-go]'); if(g){e.preventDefault();document.getElementById(g.dataset.go)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+});
+const lb=document.getElementById('lb');
+function lbOpen(src,alt){lb.querySelector('img').src=src;lb.querySelector('img').alt=alt;lb.classList.add('on');lb.querySelector('button').focus()}
+lb.addEventListener('click',()=>lb.classList.remove('on'));
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+if(!WEB)addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
