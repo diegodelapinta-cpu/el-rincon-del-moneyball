@@ -189,7 +189,8 @@ const SEC = {
   equipo:{n:'Previa de equipo',c:'#2BB3A3'},
   jugador:{n:'Previa de jugador',c:'#F2A93B'},
   dentro:{n:'Desde dentro',c:'#FB923C'},
-  sabado:{n:'Encuesta o comparativa',c:'#94A3B8'}
+  sabado:{n:'Encuesta o comparativa',c:'#94A3B8'},
+  preguntas:{n:'Preguntas con datos',c:'#E879F9'}
 };
 const D = DATA;
 const WEB = !!D.web, BASE = D.base||'', IMG = BASE+'img/';
@@ -381,8 +382,8 @@ const posts = () => D.posts.filter(p=>WEB||all()||num(p.fecha)<=today).sort((a,b
 const isDraft = p => !WEB && num(p.fecha)>today;
 const chip = p => `<span class="chip" style="background:${SEC[p.sec].c}">${SEC[p.sec].n}</span>${isDraft(p)?' <span class="draft">Programada</span>':''}`;
 const app = document.getElementById('app');
-const SDESC = {metrica:'Cada lunes, una métrica explicada paso a paso con un caso real.',joya:'Cada martes, un jugador que merece más atención de la que recibe. Aquí están todos los que vamos descubriendo.',liga:'Cada miércoles, una métrica para todos los equipos de una liga, en imagen y en vídeo.',partido:'Cada jueves, un partido analizado con datos: cómo se decidió y quién lo decidió.',jugador:'Cada viernes, la previa de un jugador antes de su partido.',equipo:'Cada sábado, la previa de un equipo: dónde está en su liga y qué necesita para ganar.',dentro:'Los domingos, análisis desde dentro del vestuario: qué vimos y qué cambiamos.'};
-const NAV = ['metrica','joya','liga','partido','jugador','equipo','dentro'];
+const SDESC = {metrica:'Cada lunes, una métrica explicada paso a paso con un caso real.',joya:'Cada martes, un jugador que merece más atención de la que recibe. Aquí están todos los que vamos descubriendo.',liga:'Cada miércoles, una métrica para todos los equipos de una liga, en imagen y en vídeo.',partido:'Cada jueves, un partido analizado con datos: cómo se decidió y quién lo decidió.',jugador:'Cada viernes, la previa de un jugador antes de su partido.',equipo:'Cada sábado, la previa de un equipo: dónde está en su liga y qué necesita para ganar.',dentro:'Los domingos, análisis desde dentro del vestuario: qué vimos y qué cambiamos.',preguntas:'El último viernes de cada mes respondo con datos a vuestras preguntas.'};
+const NAV = ['metrica','joya','liga','partido','jugador','equipo','dentro','preguntas'].filter(s=>s!=='preguntas'||D.posts.some(p=>p.sec===s&&(WEB||num(p.fecha)<=today)));
 const SL = s => WEB ? BASE+'seccion/'+s+'/' : '#seccion-'+s;
 function nav(cur){document.getElementById('logoimg').src=IMG+'cabecera.png';document.getElementById('secnav').innerHTML = NAV.map(s=>`<a href="${SL(s)}" style="--c:${SEC[s].c}"${cur===s?' aria-current="page"':''}><i></i>${SEC[s].n}</a>`).join('')+'<a class="sx" href="https://x.com/DiegoDeLaPinta" style="--c:#F3F4F6">Seguir en X</a>'}
 const cards = list => list.map(p=>`<a class="card" href="${L(p.slug)}" style="--ac:${SEC[p.sec].c}"><img src="${IMG}${p.slug}-1.png" alt="" loading="lazy"><div><span>${chip(p)}</span><span class="meta">${fechaC(p.fecha)} · ${p.liga}</span><h3>${p.titulo}</h3><p>${p.corto}</p></div></a>`).join('');
@@ -419,7 +420,7 @@ function home(){
   `<section class="band" style="padding-top:0"><div class="wrap"><h2>Todas las entradas</h2>
     <div class="filters" role="group" aria-label="Filtrar por sección"><button type="button" data-f="todo" aria-pressed="${filtro==='todo'}">Todas</button>${secs.map(s=>`<button type="button" data-f="${s}" aria-pressed="${filtro===s}" style="--c:${SEC[s].c}"><i></i>${SEC[s].n}</button>`).join('')}</div>
     <div class="grid">${cards(list) || '<p class="empty">Aquí aparecerán las entradas anteriores.</p>'}</div></div></section>` +
-  nlBox() + `<section class="band series"><div class="wrap"><h2>Una publicación cada día</h2><p class="meta" style="margin-top:10px">Cada día de la semana tiene su serie, y cada serie su color.</p><div class="week">${D.semana.map(w=>`<div style="--c:${SEC[w[1]].c}"><b>${w[0]}</b><span>${w[2]}</span></div>`).join('')}</div></div></section>`;
+  nlBox() + `<section class="band series"><div class="wrap"><h2>Una publicación cada día</h2><p class="meta" style="margin-top:10px">Cada día de la semana tiene su serie, y cada serie su color.</p><div class="week">${D.semana.map(w=>`<div style="--c:${SEC[w[1]].c}"><b>${w[0]}</b><span>${w[2]}</span></div>`).join('')}</div><p class="meta" style="margin-top:16px">Y el último viernes de cada mes, <b style="color:#E879F9">Preguntas con datos</b>: respondo con números a lo que me preguntéis en X.</p></div></section>`;
 }
 
 function article(p){
