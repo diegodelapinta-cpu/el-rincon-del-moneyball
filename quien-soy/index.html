@@ -214,7 +214,8 @@ const SEC = {
   jugador:{n:'Previa de jugador',c:'#F2A93B'},
   dentro:{n:'Desde dentro',c:'#FB923C'},
   sabado:{n:'Encuesta o comparativa',c:'#94A3B8'},
-  preguntas:{n:'Preguntas con datos',c:'#E879F9'}
+  preguntas:{n:'Preguntas con datos',c:'#E879F9'},
+  fuera:{n:'Fuera de guion',c:'#38BDF8'}
 };
 const D = DATA;
 const WEB = !!D.web, BASE = D.base||'', IMG = BASE+'img/';
@@ -475,6 +476,14 @@ const BODY = {
     table(['','2025/26','2026/27'],[['Balance','25-4','<span class="good">12-0</span>'],['Puntos','89.0','<span class="good">91.3</span>'],['Diferencia','+13.8','<span class="good">+16.4</span>'],['Asistencias','21.3','<span class="good">22.1</span>'],['Rebotes','43.5','<span class="bad">40.1</span>']]) +
     `<p>Anota más, reparte más y gana por más que en una temporada que ya terminó 25-4. Solo coge menos rebotes, aunque sigue siendo el segundo de la liga. Vuelve a jugar el 8 de enero, ante Malvín.</p><p class="meta">Datos 2026/27: tabla y estadísticas públicas de la Liga Uruguaya, y crónicas de El Observador, la diaria, Montevideo Portal y Básquet Caliente.</p>`);
 },
+'numero-navidad-60': d => {
+  return sec('numero','El número de la semana: 60','Bernard King, Knicks vs Nets, 25 de diciembre de 1984',
+    big([['60','puntos de Bernard King','good'],['40','antes del descanso'],['114-120','y los Knicks perdieron','bad']]) +
+    `<p>Es el récord de puntos en un partido de Navidad de la NBA, y sigue en pie más de cuarenta años después. King anotó 40 en la primera parte y aun así los Knicks perdieron ante los Nets.</p>`) +
+  sec('top','El top 5 de Navidad','Más puntos en un partido del 25 de diciembre',
+    bars([['Bernard King · Knicks, 1984',60,'60','var(--good)'],['Wilt Chamberlain · Warriors, 1961',59,'59'],['Nikola Jokić · Nuggets, 2025',56,'56'],['Luka Dončić · Mavericks, 2023',50,'50'],['Rick Barry · Warriors, 1966',50,'50']],{max:60}) +
+    `<p>Dos de los cinco mejores partidos navideños son de los últimos tres años: Dončić (50 en 2023) y Jokić (56 en 2025). El de Chamberlain, con los Philadelphia Warriors, necesitó dos prórrogas.</p><p class="meta">Fuentes: NBA.com, Sports Illustrated y StatMuse.</p>`);
+},
 'serie-a-rebote': d => {
   return sec('hallazgo','El hallazgo','16 equipos de la Serie A italiana 2026/27, tras 12 jornadas',
     big([['64.6%','victorias de los 8 que más rebote ofensivo cogen'],['35.4%','victorias de los 8 que menos'],['+0.70','relación entre rebote ofensivo y victorias']]) +
@@ -511,8 +520,8 @@ const crests = p => (p.equipos||[]).filter(k=>CRESTS[k]).map(k=>`<span class="cr
 const ligaN = l => l.replace(/\s*\([^)]*\)/,'');
 const chip = p => `<span class="chip" style="background:${SEC[p.sec].c}">${SEC[p.sec].n}</span>${isDraft(p)?' <span class="draft">Programada</span>':''}`;
 const app = document.getElementById('app');
-const SDESC = {metrica:'Cada lunes, una métrica explicada paso a paso con un caso real.',joya:'Cada martes, un jugador que merece más atención de la que recibe. Aquí están todos los que vamos descubriendo.',liga:'Cada miércoles, una métrica para todos los equipos de una liga, en imagen y en vídeo.',partido:'Cada jueves, un partido analizado con datos: cómo se decidió y quién lo decidió.',jugador:'Cada viernes, la previa de un jugador antes de su partido.',equipo:'Cada sábado, la previa de un equipo: dónde está en su liga y qué necesita para ganar.',dentro:'Los domingos, análisis desde dentro del vestuario: qué vimos y qué cambiamos.',preguntas:'El último viernes de cada mes respondo con datos a vuestras preguntas.'};
-const NAV = ['metrica','joya','liga','partido','jugador','equipo','dentro','preguntas'].filter(s=>s!=='preguntas'||D.posts.some(p=>p.sec===s&&(WEB||num(p.fecha)<=today)));
+const SDESC = {metrica:'Cada lunes, una métrica explicada paso a paso con un caso real.',joya:'Cada martes, un jugador que merece más atención de la que recibe. Aquí están todos los que vamos descubriendo.',liga:'Cada miércoles, una métrica para todos los equipos de una liga, en imagen y en vídeo.',partido:'Cada jueves, un partido analizado con datos: cómo se decidió y quién lo decidió.',jugador:'Cada viernes, la previa de un jugador antes de su partido.',equipo:'Cada sábado, la previa de un equipo: dónde está en su liga y qué necesita para ganar.',dentro:'Los domingos, análisis desde dentro del vestuario: qué vimos y qué cambiamos.',preguntas:'El último viernes de cada mes respondo con datos a vuestras preguntas.',fuera:'Martes, jueves y domingo por la noche: el dato raro, ¿quién es? y el número de la semana.'};
+const NAV = ['metrica','joya','liga','partido','jugador','equipo','dentro','fuera','preguntas'].filter(s=>!['preguntas','fuera'].includes(s)||D.posts.some(p=>p.sec===s&&(WEB||num(p.fecha)<=today)));
 const SL = s => WEB ? BASE+'seccion/'+s+'/' : '#seccion-'+s;
 function nav(cur){document.getElementById('logoimg').src=IMG+'cabecera.png';document.getElementById('secnav').innerHTML = NAV.map(s=>`<a href="${SL(s)}" style="--c:${SEC[s].c}"${cur===s?' aria-current="page"':''}><i></i>${SEC[s].n}</a>`).join('')+`<a href="${PL('ligas')}" style="--c:#F3F4F6"${cur==='ligas'?' aria-current="page"':''}>Ligas</a><a href="${PL('quien-soy')}" style="--c:#F3F4F6"${cur==='quien-soy'?' aria-current="page"':''}>Quién soy</a>`+'<a class="sx" href="https://x.com/DiegoDeLaPinta" style="--c:#F3F4F6">Seguir en X</a>'}
 const PL = n => WEB ? BASE+n+'/' : '#'+n;
@@ -587,7 +596,7 @@ function article(p){
   app.innerHTML = `<div style="--ac:${c}">
   <section class="band ahead${p.ficha?' pl':''}"><div class="wrap">${fichaHTML(p.ficha)}<a class="back" href="${L()}">← Todas las entradas</a><div>${chip(p)} <span class="meta">${fecha(p.fecha)} · ${flag(p.liga)}${ligaN(p.liga)}</span></div><h1>${p.titulo}</h1><p>${p.resumen}</p>
   <nav class="toc" aria-label="Secciones"><a href="#x" data-go="x">El hilo en X</a>${ids.map(x=>`<a href="#${x[0]}" data-go="${x[0]}">${x[1]}</a>`).join('')}<a href="#glosario" data-go="glosario">Glosario</a></nav></div></section>
-  <section class="band" id="x"><div class="wrap"><h2 style="margin-bottom:18px">El hilo en X</h2><div class="tweets">${p.tuits.map((t,k)=>`<article class="tw">${p.videos&&p.videos[k]?`<video src="${IMG}${p.videos[k]}" poster="${IMG}${p.slug}-${k+1}.png" controls muted playsinline loop preload="metadata" aria-label="${p.alt[k]}"></video>`:`${(()=>{const n=p.ipt||1,ix=[...Array(n)].map((_,j)=>k*n+j);return `<div class="pics${n>1?' two':''}">`+ix.map(i=>`<button type="button" data-zoom="${IMG}${p.slug}-${i+1}.png" aria-label="Ampliar imagen ${i+1}"><img src="${IMG}${p.slug}-${i+1}.png" alt="${p.alt[i]}" loading="lazy"></button>`).join('')+`</div>`})()}`}<div class="t"><span class="n">${(k?'Respuesta · ':'Tuit principal · ')+(p.videos&&p.videos[k]?'vídeo ':((p.ipt||1)>1?'imágenes ':'imagen '))+((p.ipt||1)>1?(k*p.ipt+1)+'-'+(k*p.ipt+p.ipt):(k+1))+' de '+p.alt.length}</span>${mention(t)}</div><details><summary>Texto alternativo</summary>${[...Array(p.ipt||1)].map((_,j)=>p.alt[k*(p.ipt||1)+j]).join('<br><br>')}</details></article>`).join('')}</div>
+  <section class="band" id="x"><div class="wrap"><h2 style="margin-bottom:18px">El hilo en X</h2><div class="tweets">${p.tuits.map((t,k)=>`<article class="tw">${p.videos&&p.videos[k]?`<video src="${IMG}${p.videos[k]}" poster="${IMG}${p.slug}-${k+1}.png" controls muted playsinline loop preload="metadata" aria-label="${p.alt[k]}"></video>`:`${k*(p.ipt||1)>=p.alt.length?'':(()=>{const n=p.ipt||1,ix=[...Array(n)].map((_,j)=>k*n+j);return `<div class="pics${n>1?' two':''}">`+ix.map(i=>`<button type="button" data-zoom="${IMG}${p.slug}-${i+1}.png" aria-label="Ampliar imagen ${i+1}"><img src="${IMG}${p.slug}-${i+1}.png" alt="${p.alt[i]}" loading="lazy"></button>`).join('')+`</div>`})()}`}<div class="t"><span class="n">${(k?'Respuesta · ':'Tuit principal · ')+(k*(p.ipt||1)>=p.alt.length?'solo texto':(p.videos&&p.videos[k]?'vídeo ':((p.ipt||1)>1?'imágenes ':'imagen '))+((p.ipt||1)>1?(k*p.ipt+1)+'-'+(k*p.ipt+p.ipt):(k+1))+' de '+p.alt.length)}</span>${mention(t)}</div>${k*(p.ipt||1)>=p.alt.length?'':`<details><summary>Texto alternativo</summary>${[...Array(p.ipt||1)].map((_,j)=>p.alt[k*(p.ipt||1)+j]).join('<br><br>')}</details>`}</article>`).join('')}</div>
   ${p.url?`<p style="margin-top:16px"><a class="xlink" href="${p.url}">Ver el hilo en X</a></p>`:''}</div></section>
   <section class="band" style="background:var(--band)"><div class="wrap"><h2 style="margin-bottom:6px">El análisis ampliado</h2><p class="meta">Todo lo que no cabía en 280 caracteres.</p>${body}</div></section>
   <section class="band" style="padding-block:28px"><div class="wrap">${shareBox(p.titulo+' · El rincón del Moneyball')}</div></section>
