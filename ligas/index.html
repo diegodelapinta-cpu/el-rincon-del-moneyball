@@ -355,12 +355,10 @@ const BODY = {
   sec('tiro','Dónde anota','',
     big(d.tiro_resumen.map(r=>[r[1],r[0]])) + `<p>Su mejor zona es el triple desde los 45 grados: 6/14 desde la izquierda y 4/9 desde la derecha. Desde el frontal solo ha metido 1 de 6.</p>`) +
   sec('impacto','Con él y sin él','Por qué no damos este dato',
-    `<p>El informe de Data4Basket trae un con/sin (+18.7 de rating neto con él en pista), pero no cuadra con el resto de sus números: cuenta 128.9 minutos con él, cuando por partidos jugados le salen unos 190 (23.7 por partido en 8 partidos), y el +/- de +26 tampoco encaja con su +2.2 de media. Parece una muestra parcial, así que preferimos no sacar conclusiones de él.</p><p>Lo que sí es fiable es su +/- medio: +2.2 por partido, percentil 73 de la liga.</p>`) +
+    `<p>El informe de Data4Basket trae un con/sin (+18.7 de rating neto con él en pista), pero no cuadra con el resto de sus números: cuenta 128.9 minutos con él, cuando por partidos jugados le salen unos 190 (23.7 por partido en 8 partidos), y el +/- de +26 tampoco encaja con su +2.2 de media. Parece una muestra parcial, así que preferimos no sacar conclusiones de él. Las parejas con las que más juega salen de esa misma muestra, así que tampoco las usamos.</p><p>Lo que sí es fiable es su +/- medio: +2.2 por partido, percentil 73 de la liga.</p>`) +
   sec('claves','Cuándo gana su equipo',d.claves.nota,
     table(['Condición','Si se cumple','Resto'], d.claves.filas.map(r=>[r[0],`<span class="${r[3]?'good':'bad'}">${r[1]}</span>`,r[2]]))  +
     `<p>El patrón es claro: cuanto menos penetra y más se queda en su rol de tirador, mejor le va a Burgos. Con menos de 3 tiros de 2 intentados, 3-0. Ojo: son solo 8 partidos.</p>`) +
-  sec('parejas','Con quién más juega','Minutos juntos, +/-, rating neto y tiro real del dúo',
-    table(['Compañero','Min','+/-','Neto','TS%'], d.tabla.filas) + `<p>Sus mejores parejas son Cissé (+13.0 de neto) y Czerapowicz (+12.0). Con Brown, el dúo pierde (−4.0).</p>`) +
   sec('partidos','Partido a partido','Puntos en cada partido de liga',
     bars(d.partidos.filas.map(r=>[`${r[0]} <small class="${r[2]==='V'?'good':'bad'}">${r[2]}</small>`, Math.max(r[1],0.2), r[1]]),{max:16}) +
     `<p>Media de ${d.partidos.media} puntos. Su último partido fue el mejor desde la primera jornada: 14 puntos en la victoria en Córdoba (90-98). El domingo 27, Tizona visita Palencia.</p>`);
