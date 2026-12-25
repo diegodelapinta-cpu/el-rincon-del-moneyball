@@ -374,18 +374,18 @@ const BODY = {
 'jugador-hernandez-montenegro': d => {
   const cats = Object.keys(d.categorias);
   return sec('quien','Quién es','Grupo Ureta Tizona Burgos · Primera FEB 2026/27',
-    big([['29','años · 2,01 m · España'],['23.7','minutos por partido'],['5-3','Burgos en sus partidos'],['100%','en tiros libres: 1º','good']]) +
-    `<p>Alero tirador: más de la mitad de sus tiros son triples (55.7%). Promedia 8.5 puntos, 3.1 rebotes y 1.5 asistencias. No es el que más anota de su equipo, pero cuando está en pista Burgos juega mucho mejor.</p>`) +
+    big([['29','años · 2,01 m · España'],['23.7','minutos por partido'],['5-3','Burgos en sus partidos'],['10/10','tiros libres (100%)','good']]) +
+    `<p>Alero tirador: más de la mitad de sus tiros son triples (55.7%). Promedia 8.5 puntos, 3.1 rebotes y 1.5 asistencias en 23.7 minutos.</p>`) +
   sec('perc','Sus percentiles','% de los 246 jugadores de la liga que están por debajo',
     cats.map(c=>`<h3 style="margin:4px 0 8px">${c}</h3>`+bars(d.pizza.filter(p=>p[3]===c).map(p=>[p[0],p[2],`${p[1]} <small>${p[2]}</small>`,p[2]>=80?'var(--good)':p[2]<=30?'var(--bad)':d.categorias[c]]),{max:100})).join('') +
-    `<p>Lo mejor: el tiro libre (perfecto) y el volumen de triples (39º de la liga en triples anotados). Lo peor: el tiro de 2 (40.7%, 177º), el rebote ofensivo (196º) y la eficiencia defensiva individual.</p>`) +
+    `<p>Lo mejor: el tiro libre (10 de 10) y el volumen de triples (39º de la liga en triples anotados). Lo peor: el tiro de 2 (40.7%, 177º), el rebote ofensivo (196º) y la eficiencia defensiva individual.</p>`) +
   sec('tiro','Dónde anota','',
     big(d.tiro_resumen.map(r=>[r[1],r[0]])) + `<p>Su mejor zona es el triple desde los 45 grados: 6/14 desde la izquierda y 4/9 desde la derecha. Desde el frontal solo ha metido 1 de 6.</p>`) +
   sec('impacto','Con él y sin él','Por qué no damos este dato',
     `<p>El informe de Data4Basket trae un con/sin (+18.7 de rating neto con él en pista), pero no cuadra con el resto de sus números: cuenta 128.9 minutos con él, cuando por partidos jugados le salen unos 190 (23.7 por partido en 8 partidos), y el +/- de +26 tampoco encaja con su +2.2 de media. Parece una muestra parcial, así que preferimos no sacar conclusiones de él. Las parejas con las que más juega salen de esa misma muestra, así que tampoco las usamos.</p><p>Lo que sí es fiable es su +/- medio: +2.2 por partido, percentil 73 de la liga.</p>`) +
   sec('claves','Cuándo gana su equipo',d.claves.nota,
     table(['Condición','Si se cumple','Resto'], d.claves.filas.map(r=>[r[0],`<span class="${r[3]?'good':'bad'}">${r[1]}</span>`,r[2]]))  +
-    `<p>El patrón es claro: cuanto menos penetra y más se queda en su rol de tirador, mejor le va a Burgos. Con menos de 3 tiros de 2 intentados, 3-0. Ojo: son solo 8 partidos.</p>`) +
+    `<p>Con 8 partidos es pronto para hablar de patrón, pero apunta a algo: en los 3 partidos en los que intentó menos de 3 tiros de 2, Burgos ganó los 3; en el resto va 2-3.</p>`) +
   sec('partidos','Partido a partido','Puntos en cada partido de liga',
     bars(d.partidos.filas.map(r=>[`${r[0]} <small class="${r[2]==='V'?'good':'bad'}">${r[2]}</small>`, Math.max(r[1],0.2), r[1]]),{max:16}) +
     `<p>Media de ${d.partidos.media} puntos. Su último partido fue el mejor desde la primera jornada: 14 puntos en la victoria en Córdoba (90-98). El domingo 27, Tizona visita Palencia.</p>`);
@@ -555,7 +555,7 @@ const BODY = {
     `<div class="scroll"><table class="sort" id="lt"><thead><tr>${['Equipo','% V','Reb. of. %','Rating of.','Rating def.','Neto'].map((h,i)=>`<th><button type="button" data-k="${i}">${h}</button></th>`).join('')}</tr></thead><tbody></tbody></table></div><p class="meta">% de rebote ofensivo: rebotes ofensivos cogidos sobre los posibles. Media de la liga: 32.3%. Datos de Data4Basket.</p>`);
 }
 };
-const GLOS = {'posesiones-espana':['pos','efg','reb','ritmo','r'],'penarol-invicto':['net','reb'],'gimnasia-lp':['rtg','net','ts','reb','onoff','ritmo'],'baskonia-paris':['ff','efg','ts','rtg','contrib'],'halcones-toros':['pos','rtg'],'metrica-posesiones':['pos','ritmo','rtg','net'],'metrica-ratings':['rtg','net','r','ritmo'],'joya-faye':['perc','ts','reb','uso','onoff'],'liga-ritmo':['ritmo','rtg','net','r'],'serie-a-rebote':['reb','rtg','net','r'],'burgos-tortona':['ff','efg','ts','rtg','contrib'],'jugador-hernandez-montenegro':['perc','ts','uso','onoff']};
+const GLOS = {'posesiones-espana':['pos','efg','reb','ritmo','r'],'penarol-invicto':['net','reb'],'gimnasia-lp':['rtg','net','ts','reb','onoff','ritmo'],'baskonia-paris':['ff','efg','ts','rtg','contrib'],'halcones-toros':['pos','rtg'],'metrica-posesiones':['pos','ritmo','rtg','net'],'metrica-ratings':['rtg','net','r','ritmo'],'joya-faye':['perc','ts','reb','uso','onoff'],'liga-ritmo':['ritmo','rtg','net','r'],'serie-a-rebote':['reb','rtg','net','r'],'burgos-tortona':['ff','efg','ts','rtg','contrib'],'jugador-hernandez-montenegro':['perc','ts','uso']};
 
 /* utilidades */
 const today = (()=>{const n=new Date();return n.getFullYear()*10000+(n.getMonth()+1)*100+n.getDate()})();
